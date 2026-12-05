@@ -62,6 +62,9 @@ for x, pr, det in builds(30):
             "relationships": {"build": {"data": {"type": "builds", "id": bid}}}}})
     external = False
     for grp in groups:
+        if grp["attributes"].get("isInternalGroup") and grp["attributes"].get("hasAccessToAllBuilds"):
+            print(f"{label} -> group {grp['attributes']['name']}: gets every build automatically")
+            continue
         st, r = api("POST", f"/v1/betaGroups/{grp['id']}/relationships/builds", {"data": [{"type": "builds", "id": bid}]})
         print(f"{label} -> group {grp['attributes']['name']}: {'added' if st < 300 else 'not added ' + str(st) + ' ' + str(r)[:300]}")
         external = external or not grp["attributes"].get("isInternalGroup")
