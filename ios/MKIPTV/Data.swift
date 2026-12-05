@@ -180,7 +180,10 @@ enum XtreamError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .badURL: return "Invalid server URL"
-        case .http(let c): return c == 401 || c == 403 ? "Wrong username or password" : "Server error (HTTP \(c))"
+        case .http(let c):
+            if c == 401 || c == 403 { return "Wrong username or password" }
+            if c == 404 { return "Server not found at this address (HTTP 404). Check the server URL." }
+            return "Your provider's server refused the request (HTTP \(c)). It may be busy or limit connections. Close other apps using this account and try again."
         case .notXtream: return "The server did not return Xtream data. Check the URL."
         case .login(let m): return m
         }
@@ -219,6 +222,16 @@ enum XtreamAPI {
     static func movieURL(_ c: Creds, _ id: Int, ext: String) -> URL? { URL(string: "\(c.server)/movie/\(c.username)/\(c.password)/\(id).\(ext.isEmpty ? "mp4" : ext)") }
     static func episodeURL(_ c: Creds, _ id: String, ext: String) -> URL? { URL(string: "\(c.server)/series/\(c.username)/\(c.password)/\(id).\(ext.isEmpty ? "mp4" : ext)") }
 
+    /// User-Agents to try: ours first; some panels only answer players they recognise.
+    static let agents: [String?] = ["MK IPTV/1.7 (iOS)", "okhttp/4.12.0", "VLC/3.0.21 LibVLC/3.0.21", nil]
+    private static let agentLock = NSLock()
+    nonisolated(unsafe) private static var agentForHost: [String: Int] = [:]
+    static func agentIndex(_ host: String) -> Int { agentLock.lock(); defer { agentLock.unlock() }; return agentForHost[host] ?? 0 }
+    static func setAgentIndex(_ host: String, _ i: Int) { agentLock.lock(); agentForHost[host] = i; agentLock.unlock() }
+
+    /// Codes panels use when they throttle or refuse a client (429, 469, 509 and 5xx): retry with backoff.
+    static func isThrottle(_ code: Int) -> Bool { code == 429 || code == 469 || code == 509 || (500...599).contains(code) }
+
     static func call(_ c: Creds, action: String?, params: [String: String] = [:]) async throws -> Any {
         guard var comps = URLComponents(string: c.server + "/player_api.php") else { throw XtreamError.badURL }
         var q = [URLQueryItem(name: "username", value: c.username), URLQueryItem(name: "password", value: c.password)]
@@ -226,12 +239,26 @@ enum XtreamAPI {
         params.forEach { q.append(URLQueryItem(name: $0.key, value: $0.value)) }
         comps.queryItems = q
         guard let url = comps.url else { throw XtreamError.badURL }
-        var req = URLRequest(url: url)
-        req.setValue("MK IPTV/1.4 (iOS)", forHTTPHeaderField: "User-Agent")
-        let (data, resp) = try await session.data(for: req)
-        if let h = resp as? HTTPURLResponse, !(200...299).contains(h.statusCode) { throw XtreamError.http(h.statusCode) }
-        if data.isEmpty { return [Any]() }
-        do { return try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed]) } catch { throw XtreamError.notXtream }
+        let host = url.host ?? c.server
+        var agent = agentIndex(host)
+        var lastCode = 0
+        for attempt in 0..<6 {
+            var req = URLRequest(url: url)
+            if let ua = agents[agent] { req.setValue(ua, forHTTPHeaderField: "User-Agent") }
+            let (data, resp) = try await session.data(for: req)
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 200
+            if (200...299).contains(code) {
+                if agent != agentIndex(host) { setAgentIndex(host, agent) }
+                if data.isEmpty { return [Any]() }
+                do { return try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed]) } catch { throw XtreamError.notXtream }
+            }
+            lastCode = code
+            if code == 401 || code == 403 || code == 404 { throw XtreamError.http(code) }
+            // Unusual refusals: try the next User-Agent; throttling: also wait a little longer each time.
+            if !isThrottle(code) || attempt % 2 == 1 { agent = (agent + 1) % agents.count }
+            if isThrottle(code) { try await Task.sleep(nanoseconds: UInt64(min(4.0, pow(2.0, Double(attempt / 2))) * 1_000_000_000)) }
+        }
+        throw XtreamError.http(lastCode)
     }
 
     /// Returns the account expiry date; throws with a readable message when login fails.
@@ -247,14 +274,14 @@ enum XtreamAPI {
     }
 
     static func catalog(_ c: Creds) async throws -> Catalog {
-        @Sendable func get(_ action: String) async -> Any? { try? await call(c, action: action) }
-        async let lc = get("get_live_categories")
-        async let l = get("get_live_streams")
-        async let vc = get("get_vod_categories")
-        async let v = get("get_vod_streams")
-        async let sc = get("get_series_categories")
-        async let s = get("get_series")
-        let (lcR, lR, vcR, vR, scR, sR) = await (lc, l, vc, v, sc, s)
+        // One request at a time: many panels block clients that open several at once (flood protection).
+        func get(_ action: String) async -> Any? { try? await call(c, action: action) }
+        let lcR = await get("get_live_categories")
+        let lR = await get("get_live_streams")
+        let vcR = await get("get_vod_categories")
+        let vR = await get("get_vod_streams")
+        let scR = await get("get_series_categories")
+        let sR = await get("get_series")
         var cat = Catalog()
         cat.liveCategories = lcR.map(categories) ?? []
         cat.vodCategories = vcR.map(categories) ?? []

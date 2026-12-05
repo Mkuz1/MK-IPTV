@@ -55,19 +55,33 @@ class XtreamApi(private val client: OkHttpClient) {
                     if (action != null) addQueryParameter("action", action)
                     params.forEach { (k, v) -> addQueryParameter(k, v) }
                 }.build()
-            val req = Request.Builder().url(url).header("User-Agent", "MK IPTV/1.0 (Android)").build()
-            client.newCall(req).execute().use { resp ->
-                if (resp.code == 401 || resp.code == 403) throw IOException("Wrong username or password (HTTP ${resp.code})")
-                if (!resp.isSuccessful) throw IOException("Server error HTTP ${resp.code}")
-                val body = resp.body?.string().orEmpty().trim()
-                if (body.isEmpty()) return@use JsonArray(emptyList())
-                try {
-                    json.parseToJsonElement(body)
-                } catch (e: Exception) {
-                    throw IOException("The server did not return Xtream data. Check the URL.")
+            val host = url.host
+            var agent = XtreamAgents.agentFor[host] ?: 0
+            var lastCode = 0
+            for (attempt in 0 until 6) {
+                val req = Request.Builder().url(url).apply { XtreamAgents.AGENTS[agent]?.let { header("User-Agent", it) } }.build()
+                client.newCall(req).execute().use { resp ->
+                    if (resp.isSuccessful) {
+                        if (XtreamAgents.agentFor[host] != agent) XtreamAgents.agentFor[host] = agent
+                        val body = resp.body?.string().orEmpty().trim()
+                        if (body.isEmpty()) return@withContext JsonArray(emptyList())
+                        return@withContext try {
+                            json.parseToJsonElement(body)
+                        } catch (e: Exception) {
+                            throw IOException("The server did not return Xtream data. Check the URL.")
+                        }
+                    }
+                    lastCode = resp.code
+                    if (resp.code == 401 || resp.code == 403) throw IOException("Wrong username or password (HTTP ${resp.code})")
+                    if (resp.code == 404) throw IOException("Server not found at this address (HTTP 404). Check the server URL.")
                 }
+                // Unusual refusals: try the next User-Agent; throttling: also wait a little longer each time.
+                if (!XtreamAgents.isThrottle(lastCode) || attempt % 2 == 1) agent = (agent + 1) % XtreamAgents.AGENTS.size
+                if (XtreamAgents.isThrottle(lastCode)) Thread.sleep(minOf(4000L, 1000L shl (attempt / 2)))
             }
+            throw IOException("Your provider's server refused the request (HTTP $lastCode). It may be busy or limit connections. Close other apps using this account and try again.")
         }
+
 
     /* -------- API -------- */
 
@@ -260,4 +274,12 @@ internal fun JsonObject.firstOf(key: String): String? = when (val v = this[key])
     is JsonArray -> v.firstOrNull()?.let { (it as? JsonPrimitive)?.contentOrNull }?.takeIf { it.isNotBlank() }
     is JsonPrimitive -> v.contentOrNull?.takeIf { it.isNotBlank() }
     else -> null
+}
+
+private object XtreamAgents {
+    /** Ours first; some panels only answer players they recognise. Null = OkHttp's default. */
+    val AGENTS = listOf("MK IPTV/1.7 (Android)", "okhttp/4.12.0", "VLC/3.0.21 LibVLC/3.0.21", null)
+    val agentFor = java.util.concurrent.ConcurrentHashMap<String, Int>()
+    /** Codes panels use when they throttle or refuse a client: retry with backoff. */
+    fun isThrottle(code: Int) = code == 429 || code == 469 || code == 509 || code in 500..599
 }

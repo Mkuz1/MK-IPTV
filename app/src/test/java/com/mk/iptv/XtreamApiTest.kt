@@ -73,6 +73,25 @@ class XtreamApiTest {
         assertEquals("Wrong username or password", bad.message)
     }
 
+    /** Panels that throttle (HTTP 469) or only accept known players: retry with backoff and another User-Agent. */
+    @Test fun survivesThrottlingAndPickyServers() = runTest {
+        val picky = MockWebServer()
+        var throttled = 2
+        picky.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                if (throttled-- > 0) return MockResponse().setResponseCode(469)
+                if (request.getHeader("User-Agent")?.startsWith("MK IPTV") == true) return MockResponse().setResponseCode(456)
+                return MockResponse().setBody("""{"user_info":{"auth":1,"status":"Active"}}""")
+            }
+        }
+        picky.start()
+        try {
+            val res = api.authenticate(Creds(XtreamApi.normalizeServer(picky.url("/").toString()), "mk", "secret"))
+            assertTrue(res.ok)
+            assertTrue(picky.requestCount in 3..6)
+        } finally { picky.shutdown() }
+    }
+
     @Test fun parsesCatalog() = runTest {
         val live = api.liveStreams(creds)
         assertEquals(2, live.size)

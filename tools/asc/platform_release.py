@@ -14,7 +14,15 @@ from ascapi import api
 PLATFORM, STEP = sys.argv[1], sys.argv[2]
 SHOTS = sys.argv[3] if len(sys.argv) > 3 else None
 BUNDLE = os.environ.get("BUNDLE_ID", "com.mkuz.mkiptv")
-VERSION = os.environ.get("VERSION", "1.7.1")
+def _project_version():
+    try:
+        import re
+        txt = open(os.path.join(os.path.dirname(__file__), "..", "..", "ios", "project.yml")).read()
+        return re.search(r'MARKETING_VERSION: "([^"]+)"', txt).group(1)
+    except Exception:
+        return "1.7.1"
+VERSION = os.environ.get("VERSION") or _project_version()
+WHATS_NEW = os.environ.get("WHATS_NEW", "").strip()
 DISPLAY = {"MAC_OS": "APP_DESKTOP", "TV_OS": "APP_APPLE_TV", "IOS": "APP_IPHONE_67"}[PLATFORM]
 NAME = {"MAC_OS": "Mac", "TV_OS": "Apple TV", "IOS": "iPhone and iPad"}[PLATFORM]
 
@@ -230,6 +238,10 @@ if STEP in ("prepare", "all"):
     ref = ios_reference(app)
     if PLATFORM != "IOS":
         copy_listing(ref, ver)
+    if WHATS_NEW:
+        for loc in localizations(ver["id"]):
+            st, b = api("PATCH", f"/v1/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": {"whatsNew": WHATS_NEW}}})
+            print(f"What's new ({loc['attributes']['locale']}): {'set' if st < 300 else 'not set ' + str(st)}")
     copy_review_detail(ref, ver)
     if SHOTS:
         upload_screenshots(ver, SHOTS)
