@@ -34,6 +34,28 @@ def builds(limit=12):
     return out
 
 
+if sys.argv[1] == "invite":
+    # Adds the address to every internal group (it must be an App Store Connect team member) and (re)sends the invitation.
+    email = sys.argv[2].strip().lower()
+    st, t = api("GET", f"/v1/betaTesters?filter[email]={email}&filter[apps]={app}&include=betaGroups")
+    testers = t.get("data", [])
+    internal = [g for g in groups if g["attributes"].get("isInternalGroup")]
+    if not testers:
+        st, r = api("POST", "/v1/betaTesters", {"data": {"type": "betaTesters", "attributes": {"email": email},
+            "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": g["id"]} for g in internal]}}}})
+        print(f"Tester created in {', '.join(g['attributes']['name'] for g in internal)}: {st} {'' if st < 300 else str(r)[:400]}")
+        testers = [r["data"]] if st < 300 else []
+    else:
+        for g in internal:
+            st, r = api("POST", f"/v1/betaGroups/{g['id']}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": testers[0]["id"]}]})
+            print(f"In group {g['attributes']['name']}: {st if st >= 300 else 'yes'} {'' if st < 300 else str(r)[:300]}")
+    for tt in testers:
+        print(f"Tester state: {tt['attributes'].get('state')} ({tt['attributes'].get('inviteType')})")
+        st, r = api("POST", "/v1/betaTesterInvitations", {"data": {"type": "betaTesterInvitations",
+            "relationships": {"app": {"data": {"type": "apps", "id": app}}, "betaTester": {"data": {"type": "betaTesters", "id": tt["id"]}}}}})
+        print(f"Invitation email: {'sent' if st < 300 else 'not sent ' + str(st) + ' ' + str(r)[:400]}")
+    sys.exit(0)
+
 if sys.argv[1] == "status":
     for grp in groups:
         st, t = api("GET", f"/v1/betaGroups/{grp['id']}/betaTesters?limit=50&fields[betaTesters]=state,inviteType,email")
