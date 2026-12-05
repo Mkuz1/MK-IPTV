@@ -35,6 +35,17 @@ def builds(limit=12):
 
 
 if sys.argv[1] == "status":
+    for grp in groups:
+        st, t = api("GET", f"/v1/betaGroups/{grp['id']}/betaTesters?limit=50&fields[betaTesters]=state,inviteType,email")
+        for tt in t.get("data", []):
+            a = tt["attributes"]
+            em = a.get("email") or ""
+            masked = (em[:2] + "***@" + em.split("@")[-1]) if "@" in em else "?"
+            print(f"Tester in {grp['attributes']['name']}: {masked} state={a.get('state')} invite={a.get('inviteType')}")
+    st, subs = api("GET", f"/v1/betaAppReviewSubmissions?filter[build]=" + ",".join(x["id"] for x, _, _ in builds(4)) + "&include=build")
+    inc = {i["id"]: i["attributes"].get("version") for i in subs.get("included", [])}
+    for sb in subs.get("data", []):
+        print(f"Beta review: build {inc.get(sb['relationships']['build']['data']['id'])} {sb['attributes'].get('betaReviewState')} submitted {sb['attributes'].get('submittedDate')}")
     for x, pr, det in builds():
         a = x["attributes"]
         print(f"Build {pr.get('platform','?'):<7} {pr.get('version','?'):<6} ({a['version']}) {a['processingState']:<10} "
