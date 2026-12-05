@@ -1,0 +1,73 @@
+"""TestFlight: show groups and recent builds, or add builds to every group.
+
+Usage: testflight.py status
+       testflight.py add <build> [<build> ...]     (e.g. add 213 214 215)
+External groups also get the build submitted to Beta App Review; internal groups see it right away.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from ascapi import api
+
+BUNDLE = os.environ.get("BUNDLE_ID", "com.mkuz.mkiptv")
+WHAT_TO_TEST = os.environ.get("WHATS_NEW", "").strip() or "Bug fixes and improvements."
+
+st, apps = api("GET", f"/v1/apps?filter[bundleId]={BUNDLE}")
+app = apps["data"][0]["id"]
+
+st, g = api("GET", f"/v1/apps/{app}/betaGroups?limit=50")
+groups = g.get("data", [])
+for x in groups:
+    a = x["attributes"]
+    print(f"Group: {a['name']}  internal={a.get('isInternalGroup')}  autoDistribute={a.get('hasAccessToAllBuilds')}  id={x['id']}")
+
+
+def builds(limit=12):
+    st, b = api("GET", f"/v1/builds?filter[app]={app}&sort=-uploadedDate&limit={limit}"
+                       "&include=preReleaseVersion,buildBetaDetail&fields[preReleaseVersions]=version,platform")
+    inc = {(i["type"], i["id"]): i["attributes"] for i in b.get("included", [])}
+    out = []
+    for x in b.get("data", []):
+        pr = inc.get(("preReleaseVersions", x["relationships"]["preReleaseVersion"]["data"]["id"]), {})
+        bd = x["relationships"].get("buildBetaDetail", {}).get("data")
+        det = inc.get(("buildBetaDetails", bd["id"]), {}) if bd else {}
+        out.append((x, pr, det))
+    return out
+
+
+if sys.argv[1] == "status":
+    for x, pr, det in builds():
+        a = x["attributes"]
+        print(f"Build {pr.get('platform','?'):<7} {pr.get('version','?'):<6} ({a['version']}) {a['processingState']:<10} "
+              f"expired={a.get('expired')} internal={det.get('internalBuildState')} external={det.get('externalBuildState')}")
+    sys.exit(0)
+
+wanted = set(sys.argv[2:])
+for x, pr, det in builds(30):
+    num = x["attributes"]["version"]
+    if num not in wanted:
+        continue
+    wanted.discard(num)
+    bid = x["id"]
+    label = f"{pr.get('platform')} {pr.get('version')} ({num})"
+    # Export compliance (the Info.plist already says no non-exempt encryption).
+    if x["attributes"].get("usesNonExemptEncryption") is None:
+        api("PATCH", f"/v1/builds/{bid}", {"data": {"type": "builds", "id": bid, "attributes": {"usesNonExemptEncryption": False}}})
+    # "What to Test" text.
+    st, locs = api("GET", f"/v1/builds/{bid}/betaBuildLocalizations")
+    if locs.get("data"):
+        for l in locs["data"]:
+            api("PATCH", f"/v1/betaBuildLocalizations/{l['id']}", {"data": {"type": "betaBuildLocalizations", "id": l["id"], "attributes": {"whatsNew": WHAT_TO_TEST}}})
+    else:
+        api("POST", "/v1/betaBuildLocalizations", {"data": {"type": "betaBuildLocalizations", "attributes": {"locale": "en-US", "whatsNew": WHAT_TO_TEST},
+            "relationships": {"build": {"data": {"type": "builds", "id": bid}}}}})
+    external = False
+    for grp in groups:
+        st, r = api("POST", f"/v1/betaGroups/{grp['id']}/relationships/builds", {"data": [{"type": "builds", "id": bid}]})
+        print(f"{label} -> group {grp['attributes']['name']}: {'added' if st < 300 else 'not added ' + str(st) + ' ' + str(r)[:300]}")
+        external = external or not grp["attributes"].get("isInternalGroup")
+    if external:
+        st, r = api("POST", "/v1/betaAppReviewSubmissions", {"data": {"type": "betaAppReviewSubmissions",
+            "relationships": {"build": {"data": {"type": "builds", "id": bid}}}}})
+        print(f"{label} beta review: {'submitted' if st < 300 else 'not submitted ' + str(st) + ' ' + str(r)[:300]}")
+if wanted:
+    print("Not found:", ", ".join(sorted(wanted)))
