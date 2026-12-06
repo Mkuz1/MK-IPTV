@@ -2,6 +2,7 @@ package com.mk.iptv.data
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -92,13 +93,16 @@ class CatalogRepository(private val api: XtreamApi, private val store: LocalStor
         }
     }
 
+    /** Two requests at a time at most: many panels block clients that open several at once (flood protection). */
     private suspend fun fetchAll(c: Creds): Catalog = coroutineScope {
-        val lc = async { runCatching { api.liveCategories(c) }.getOrDefault(emptyList()) }
-        val l = async { runCatching { api.liveStreams(c) }.getOrDefault(emptyList()) }
-        val vc = async { runCatching { api.vodCategories(c) }.getOrDefault(emptyList()) }
-        val v = async { runCatching { api.vodStreams(c) }.getOrDefault(emptyList()) }
-        val sc = async { runCatching { api.seriesCategories(c) }.getOrDefault(emptyList()) }
-        val s = async { runCatching { api.series(c) }.getOrDefault(emptyList()) }
+        val gate = kotlinx.coroutines.sync.Semaphore(2)
+        suspend fun <T> one(block: suspend () -> List<T>): List<T> = gate.withPermit { runCatching { block() }.getOrDefault(emptyList()) }
+        val lc = async { one { api.liveCategories(c) } }
+        val l = async { one { api.liveStreams(c) } }
+        val vc = async { one { api.vodCategories(c) } }
+        val v = async { one { api.vodStreams(c) } }
+        val sc = async { one { api.seriesCategories(c) } }
+        val s = async { one { api.series(c) } }
         Catalog(lc.await(), l.await(), vc.await(), v.await(), sc.await(), s.await(), System.currentTimeMillis())
     }
 

@@ -13,6 +13,9 @@ on:
       build:
         description: "Build number to attach (optional)"
         default: ""
+      whats_new:
+        description: "What's new in this version (updates only)"
+        default: ""
 
 permissions:
   contents: read
@@ -25,6 +28,7 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
       BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID || 'com.mkuz.mkiptv' }}
       BUILD_NUMBER: ${{ inputs.build }}
+      WHATS_NEW: ${{ inputs.whats_new }}
     steps:
       - uses: actions/checkout@v4
       - name: Install API key
