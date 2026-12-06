@@ -180,7 +180,7 @@ section { padding-block: 96px; }
 
 /* Get the app */
 .get { text-align: center; }
-.get .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; text-align: left; }
+.get .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; text-align: left; }
 .opt { display: flex; flex-direction: column; gap: 12px; }
 .opt .plat { display: flex; align-items: center; gap: 8px; }
 .opt .plat svg { font-size: 24px; }
@@ -399,7 +399,7 @@ footer a:hover { color: var(--fg); }
       <div class="faq">
         <details><summary class="title-2"><span>Does MK IPTV include channels or films?</span>{{plus}}</summary><p class="answer body-3 muted">No. MK IPTV is a player. It plays the subscription you already have from your IPTV provider, using the Xtream Codes login they gave you.</p></details>
         <details><summary class="title-2"><span>What do I need to get started?</span>{{plus}}</summary><p class="answer body-3 muted">Your provider's server address, username and password. Most providers send these when you subscribe. Until then the built in demo playlist lets you try every feature.</p></details>
-        <details><summary class="title-2"><span>Which devices does it run on?</span>{{plus}}</summary><p class="answer body-3 muted">iPhone, iPad and Apple TV from the App Store, Android phones, tablets and Google TV as an app download. A native Mac version is in App Store review.</p></details>
+        <details><summary class="title-2"><span>Which devices does it run on?</span>{{plus}}</summary><p class="answer body-3 muted">iPhone, iPad, Mac and Apple TV from the App Store, and Android phones, tablets and Google TV as an app download.</p></details>
         <details><summary class="title-2"><span>Do I need an account to sync?</span>{{plus}}</summary><p class="answer body-3 muted">No. You can sign in with Apple or Google, or skip accounts and link devices with a one time 8 character code. Sync is off until you turn it on.</p></details>
         <details><summary class="title-2"><span>Is my provider password safe?</span>{{plus}}</summary><p class="answer body-3 muted">It is stored in the iOS Keychain or the Android Keystore. When you sync, it is encrypted on your device before upload, so the cloud copy can't be read.</p></details>
         <details><summary class="title-2"><span>Can I watch without internet?</span>{{plus}}</summary><p class="answer body-3 muted">Yes, for anything you download. Films and whole seasons download in the background and play offline. Live TV needs a connection.</p></details>
@@ -421,6 +421,12 @@ footer a:hover { color: var(--fg); }
           <a class="btn btn-primary button-md" href="https://apps.apple.com/app/id6836639475" target="_blank" rel="noopener">Get it on the App Store {{arrow-right}}</a>
         </div>
         <div class="card opt">
+          <div class="plat title-2">{{apple-logo}} Mac</div>
+          <span class="status live caption-4 muted">On the Mac App Store</span>
+          <p class="body-6 muted">A native Mac app with the same library, downloads and sync.</p>
+          <a class="btn btn-primary button-md" href="https://apps.apple.com/app/id6836639475?platform=mac" target="_blank" rel="noopener">Get it on the Mac App Store {{arrow-right}}</a>
+        </div>
+        <div class="card opt">
           <div class="plat title-2">{{android-logo}} Android and Google TV</div>
           <span class="status live caption-4 muted">Direct download</span>
           <p class="body-6 muted">Phones, tablets and TVs on Android 7 or later. Updates install from inside the app. Google Play is in testing.</p>
@@ -429,8 +435,8 @@ footer a:hover { color: var(--fg); }
         <div class="card opt">
           <div class="plat title-2">{{television-simple}} Apple TV</div>
           <span class="status live caption-4 muted">On the App Store</span>
-          <p class="body-6 muted">A remote friendly app with the same library and sync. The native Mac app is in App Store review.</p>
-          <a class="btn btn-primary button-md" href="https://apps.apple.com/app/id6836639475" target="_blank" rel="noopener">Get it on the App Store {{arrow-right}}</a>
+          <p class="body-6 muted">A remote friendly app with the same library and sync.</p>
+          <a class="btn btn-primary button-md" href="https://apps.apple.com/app/id6836639475?platform=appletv" target="_blank" rel="noopener">Get it on the App Store {{arrow-right}}</a>
         </div>
       </div>
     </div>

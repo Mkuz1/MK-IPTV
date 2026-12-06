@@ -1,6 +1,6 @@
 # MK IPTV: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-11-27._
+_Source of truth for this app's claude.ai chat. As of 2026-12-06._
 
 IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liquid glass design. Ships with a public demo playlist.
 
@@ -8,9 +8,9 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 | | |
 |---|---|
-| Versions | Android **1.7.9** (2026-11-25); Apple (iOS/iPadOS/Mac Catalyst/tvOS) marketing version **1.7.1** |
+| Versions | Android **1.7.9** (2026-11-25); Apple (iOS/iPadOS/Mac Catalyst/tvOS) **1.7.2** live on the App Store (2026-12-05/06) |
 | Platforms | Android phone/tablet, Google TV / Android TV, iPhone, iPad, Mac (Catalyst), **Apple TV** |
-| App Store | **Live**: id6836639475 (`com.mkuz.mkiptv`), iPhone, iPad, Mac and **Apple TV** (tvOS released 2026-11-26) |
+| App Store | **Live**: id6836639475 (`com.mkuz.mkiptv`), iPhone, iPad, Mac and Apple TV, all four confirmed on the US store page 2026-12-06 ("View in Mac App Store", version 1.7.2) |
 | Google Play | `com.mkuz.iptv` is **not live** on Play (as of 2026-11-26 only Mushaf is on Play); Android is APK only |
 | Downloads | GitHub releases in this repo (`android-v*`: APK + AAB + version.json; `ios-v*`: IPA). `Mkuz1/mk-iptv-releases` holds the privacy policy and delete-account pages |
 | Website | **https://mkiptv.pages.dev** (`site/`, deploys via `site-deploy.yml`) |
@@ -19,13 +19,13 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Recent changes
 
+- 2026-12-06: 1.7.2 live on all Apple platforms (iPhone, iPad, Mac, Apple TV). Site: new Mac App Store card, Apple TV button links the tvOS listing, FAQ no longer says the Mac app is in review. koussa.net already listed all four App Store rows.
 - 2026-11-26: Site shows the live Apple TV App Store badge (PR #2); koussa.net invite (PR #1); SEO/share previews (PR #3); site moved to Cloudflare Pages with auto-deploy.
 - 2026-11-25: Android 1.7.9, Google TV player keeps remote focus on the controls.
 - 2026-11-24: iPhone background audio fix for App Review 2.5.4; Apple TV and Mac App Store screenshots; ASC tooling.
 
 ## Open items
 
-- Confirm the App Store listing now shows tvOS (it lagged on 2026-11-26).
 - Google Play listing if wanted (`play-upload.yml` exists).
 
 ## Rules for every MK app (decided in the MK APPS project)
@@ -39,4 +39,4 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 - **Mohamad merges pull requests himself** (Claude Code's auto mode on the Mac blocks `gh pr merge`).
 
 ---
-_Last updated 2026-11-27. Update this file with every change to the app._
+_Last updated 2026-12-06. Update this file with every change to the app._
