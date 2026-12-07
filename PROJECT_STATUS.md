@@ -20,6 +20,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 ## Recent changes
 
 - 2026-12-07: Google Play: closed test (`com.mkuz.iptv`, 1.8.0) passed the 12 testers / 14 days requirement; applied for production access in Play Console (Google review, usually up to 7 days).
+- 2026-12-07: **Follow MK Apps** row on the website: icon buttons for the official MK Apps Instagram, Facebook, Threads and TikTok (the accounts connected in MK Publish), under the "More free apps by MK" box; the same links added as `sameAs` on the MK Apps organization in the JSON-LD.
 - 2026-11-27: **Website security headers** (MK Apps security review): CSP, HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy and Permissions-Policy for every page, in `site/build.py`. The CSP lists exactly the hosts the site uses (Google Fonts, GitHub API, Cloudflare Web Analytics); if you add a new script, font, embed or API host, add it to the CSP or it will be blocked.
 - 2026-12-06: 1.7.2 live on all Apple platforms (iPhone, iPad, Mac, Apple TV). Site: new Mac App Store card, Apple TV button links the tvOS listing, FAQ no longer says the Mac app is in review. koussa.net already listed all four App Store rows.
 - 2026-11-26: Site shows the live Apple TV App Store badge (PR #2); koussa.net invite (PR #1); SEO/share previews (PR #3); site moved to Cloudflare Pages with auto-deploy.
