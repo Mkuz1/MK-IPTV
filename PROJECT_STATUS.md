@@ -1,6 +1,6 @@
 # MK IPTV: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-07._
+_Source of truth for this app's claude.ai chat. As of 2026-12-09._
 
 IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liquid glass design. Ships with a public demo playlist.
 
@@ -11,7 +11,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 | Versions | Android **1.7.9** (2026-11-25); Apple (iOS/iPadOS/Mac Catalyst/tvOS) **1.7.2** live on the App Store (2026-12-05/06) |
 | Platforms | Android phone/tablet, Google TV / Android TV, iPhone, iPad, Mac (Catalyst), **Apple TV** |
 | App Store | **Live**: id6836639475 (`com.mkuz.mkiptv`), iPhone, iPad, Mac and Apple TV, all four confirmed on the US store page 2026-12-06 ("View in Mac App Store", version 1.7.2) |
-| Google Play | `com.mkuz.iptv`: closed testing (1.8.0, code 20); **production access applied for 2026-12-07**, waiting for Google |
+| Google Play | `com.mkuz.iptv`: production access granted; **production release 1.8.0 (code 20) sent for review 2026-12-09**, full rollout, 177 countries + rest of world. Not live yet: no Play badge until the store page is up |
 | Downloads | GitHub releases in this repo (`android-v*`: APK + AAB + version.json; `ios-v*`: IPA). `Mkuz1/mk-iptv-releases` holds the privacy policy and delete-account pages |
 | Website | **https://mkiptv.pages.dev** (`site/`, deploys via `site-deploy.yml`) |
 | Default / deploy branch | **`claude/upbeat-allen-sin4my`** (not main) |
@@ -19,6 +19,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Recent changes
 
+- 2026-12-09: Google Play: closed test passed and production access granted. Production release 1.8.0 (code 20, same bundle as the closed test, same release notes) created and sent for review: full rollout, all 177 countries + rest of world (as Azkar 1.0.25). Google review usually takes up to 7 days. Play badges on mkiptv.pages.dev and koussa.net, and MK Analyst tracking, follow once it is live.
 - 2026-12-07: Google Play: closed test (`com.mkuz.iptv`, 1.8.0) passed the 12 testers / 14 days requirement; applied for production access in Play Console (Google review, usually up to 7 days).
 - 2026-12-07: **Follow MK Apps** row on the website: icon buttons for the official MK Apps Instagram, Facebook, Threads and TikTok (the accounts connected in MK Publish), under the "More free apps by MK" box; the same links added as `sameAs` on the MK Apps organization in the JSON-LD.
 - 2026-11-27: **Website security headers** (MK Apps security review): CSP, HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy and Permissions-Policy for every page, in `site/build.py`. The CSP lists exactly the hosts the site uses (Google Fonts, GitHub API, Cloudflare Web Analytics); if you add a new script, font, embed or API host, add it to the CSP or it will be blocked.
@@ -29,7 +30,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Open items
 
-- Google Play listing if wanted (`play-upload.yml` exists).
+- When the Play production release is live: add the "Get it on Google Play" badge (https://play.google.com/store/apps/details?id=com.mkuz.iptv) on mkiptv.pages.dev and koussa.net, add `com.mkuz.iptv` to mk-analyst `play_packages`, tell the MKStaff agents.
 
 ## Rules for every MK app (decided in the MK APPS project)
 
