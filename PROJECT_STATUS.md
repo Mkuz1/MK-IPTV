@@ -19,6 +19,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Recent changes
 
+- 2026-12-13: New workflow `keep-latest-build.yml`: after each build it deletes older copies of the build files (GitHub Actions artifacts) and keeps only the newest of each, so the account's artifact storage quota doesn't fill up again (it was full on 2026-12-13 and blocked uploads; 803 old artifacts, about 22 GB, were deleted across all repos). Also runs weekly and by hand. GitHub releases are not affected.
 - 2026-12-09: Google Play: closed test passed and production access granted. Production release 1.8.0 (code 20, same bundle as the closed test, same release notes) created and sent for review: full rollout, all 177 countries + rest of world (as Azkar 1.0.25). Google review usually takes up to 7 days. Play badges on mkiptv.pages.dev and koussa.net, and MK Analyst tracking, follow once it is live.
 - 2026-12-07: Google Play: closed test (`com.mkuz.iptv`, 1.8.0) passed the 12 testers / 14 days requirement; applied for production access in Play Console (Google review, usually up to 7 days).
 - 2026-12-07: **Follow MK Apps** row on the website: icon buttons for the official MK Apps Instagram, Facebook, Threads and TikTok (the accounts connected in MK Publish), under the "More free apps by MK" box; the same links added as `sameAs` on the MK Apps organization in the JSON-LD.
