@@ -33,7 +33,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Open items
 
-- Release Android 1.8.1 (TV remote focus fix): GitHub release (in-app updater) and Play. Play production 1.8.0 is in review; decide whether 1.8.1 replaces it or follows after approval.
+- Release Android 1.8.1 (TV remote focus fix) **only after Play production 1.8.0 is live** (Mohamad's decision 2026-12-14: no GitHub release or Play upload before then). Then: Play production update + GitHub release (in-app updater).
 
 - When the Play production release is live: add the "Get it on Google Play" badge (https://play.google.com/store/apps/details?id=com.mkuz.iptv) on mkiptv.pages.dev and koussa.net, add `com.mkuz.iptv` to mk-analyst `play_packages`, tell the MKStaff agents.
 
