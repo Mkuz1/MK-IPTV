@@ -117,13 +117,9 @@ fun PlayerScreen(a: PlayerActivity) {
     val backFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val fwdFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     val focusScope = rememberCoroutineScope()
-    // TV: a seek re-renders the controls (buffering, new position), which can move D-pad focus to another
-    // button. Keep it on the button that was pressed so repeated presses keep skipping.
+    // TV: the centre button used last; if focus is ever lost while the controls show, it goes back there.
     var lastFocus by remember { mutableStateOf(playFocus) }
-    val keepFocus: (androidx.compose.ui.focus.FocusRequester) -> Unit = { r ->
-        lastFocus = r
-        if (tv) focusScope.launch { for (d in listOf(0L, 120L, 400L, 900L)) { delay(d); runCatching { r.requestFocus() } } }
-    }
+    var overlayFocused by remember { mutableStateOf(false) }
     var locked by remember { mutableStateOf(false) }
     var sheet by remember { mutableStateOf(Sheet.NONE) }
     var resize by remember { mutableIntStateOf(AspectRatioFrameLayout.RESIZE_MODE_FIT) }
@@ -230,8 +226,13 @@ fun PlayerScreen(a: PlayerActivity) {
             // TV: if focus ever leaves the controls while they are showing (a seek re-renders the player),
             // put it back on the button that was used last instead of losing it.
             Box(Modifier.fillMaxSize().onFocusChanged { st ->
+                overlayFocused = st.hasFocus
+                // Only when nothing on the controls has focus for a moment (never while moving between buttons).
                 if (tv && !st.hasFocus && visible && !locked && sheet == Sheet.NONE) {
-                    focusScope.launch { delay(30); if (visible && sheet == Sheet.NONE) runCatching { lastFocus.requestFocus() } }
+                    focusScope.launch {
+                        delay(250)
+                        if (!overlayFocused && visible && !locked && sheet == Sheet.NONE) runCatching { lastFocus.requestFocus() }
+                    }
                 }
             }) {
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = .55f), .3f to Color.Transparent, .65f to Color.Transparent, 1f to Color.Black.copy(alpha = .65f))))
@@ -274,7 +275,7 @@ fun PlayerScreen(a: PlayerActivity) {
                             GlassIconButton(Icons.Rounded.KeyboardArrowUp, { a.prev(); bump() }, size = sideBtn, iconSize = 30.dp, blur = false)
                         } else {
                             GlassIconButton(Icons.Rounded.Replay10, {
-                                if (airplay != null) a.airPlaySeekBy(-10_000) else player?.seekBack(); bump(); keepFocus(backFocus)
+                                if (airplay != null) a.airPlaySeekBy(-10_000) else player?.seekBack(); bump()
                             }, modifier = Modifier.focusRequester(backFocus).onFocusChanged { if (it.isFocused) lastFocus = backFocus }, size = sideBtn, iconSize = 30.dp, blur = false, contentDescription = "Back 10 seconds")
                         }
                         Spacer(Modifier.width(48.dp))
@@ -286,7 +287,7 @@ fun PlayerScreen(a: PlayerActivity) {
                             GlassIconButton(Icons.Rounded.KeyboardArrowDown, { a.next(); bump() }, size = sideBtn, iconSize = 30.dp, blur = false)
                         } else {
                             GlassIconButton(Icons.Rounded.Forward10, {
-                                if (airplay != null) a.airPlaySeekBy(10_000) else player?.seekForward(); bump(); keepFocus(fwdFocus)
+                                if (airplay != null) a.airPlaySeekBy(10_000) else player?.seekForward(); bump()
                             }, modifier = Modifier.focusRequester(fwdFocus).onFocusChanged { if (it.isFocused) lastFocus = fwdFocus }, size = sideBtn, iconSize = 30.dp, blur = false, contentDescription = "Forward 10 seconds")
                         }
                     }

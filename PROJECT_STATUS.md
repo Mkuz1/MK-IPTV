@@ -1,6 +1,6 @@
 # MK IPTV: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-09._
+_Source of truth for this app's claude.ai chat. As of 2026-12-14._
 
 IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liquid glass design. Ships with a public demo playlist.
 
@@ -8,7 +8,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 | | |
 |---|---|
-| Versions | Android **1.7.9** (2026-11-25); Apple (iOS/iPadOS/Mac Catalyst/tvOS) **1.7.2** live on the App Store (2026-12-05/06) |
+| Versions | Android **1.8.1** (code 21) built 2026-12-14, not yet released; 1.8.0 (code 20) is the latest release; Apple (iOS/iPadOS/Mac Catalyst/tvOS) **1.7.2** live on the App Store (2026-12-05/06) |
 | Platforms | Android phone/tablet, Google TV / Android TV, iPhone, iPad, Mac (Catalyst), **Apple TV** |
 | App Store | **Live**: id6836639475 (`com.mkuz.mkiptv`), iPhone, iPad, Mac and Apple TV, all four confirmed on the US store page 2026-12-06 ("View in Mac App Store", version 1.7.2) |
 | Google Play | `com.mkuz.iptv`: production access granted; **production release 1.8.0 (code 20) sent for review 2026-12-09**, full rollout, 177 countries + rest of world. Not live yet: no Play badge until the store page is up |
@@ -18,6 +18,8 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 | Demo server | https://mk-iptv-demo.mk-uz02.workers.dev (`tools/demo-server/`) |
 
 ## Recent changes
+
+- 2026-12-14: Android 1.8.1 (code 21): Google TV player, the remote could not leave the -10 s / +10 s buttons (to the seek bar, Next episode, Speed, Lock) because 1.7.9 pulled focus back to the pressed button for about 1.5 s after every press. That pull-back is removed; focus only returns to the last used button when nothing on the controls has had focus for 250 ms (video surface and tap layer stay unfocusable).
 
 - 2026-12-13: New workflow `keep-latest-build.yml`: after each build it deletes older copies of the build files (GitHub Actions artifacts) and keeps only the newest of each, so the account's artifact storage quota doesn't fill up again (it was full on 2026-12-13 and blocked uploads; 803 old artifacts, about 22 GB, were deleted across all repos). Also runs weekly and by hand. GitHub releases are not affected.
 - 2026-12-09: Google Play: closed test passed and production access granted. Production release 1.8.0 (code 20, same bundle as the closed test, same release notes) created and sent for review: full rollout, all 177 countries + rest of world (as Azkar 1.0.25). Google review usually takes up to 7 days. Play badges on mkiptv.pages.dev and koussa.net, and MK Analyst tracking, follow once it is live.
@@ -30,6 +32,8 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 - 2026-11-24: iPhone background audio fix for App Review 2.5.4; Apple TV and Mac App Store screenshots; ASC tooling.
 
 ## Open items
+
+- Release Android 1.8.1 (TV remote focus fix): GitHub release (in-app updater) and Play. Play production 1.8.0 is in review; decide whether 1.8.1 replaces it or follows after approval.
 
 - When the Play production release is live: add the "Get it on Google Play" badge (https://play.google.com/store/apps/details?id=com.mkuz.iptv) on mkiptv.pages.dev and koussa.net, add `com.mkuz.iptv` to mk-analyst `play_packages`, tell the MKStaff agents.
 
@@ -44,4 +48,4 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 - **Mohamad merges pull requests himself** (Claude Code's auto mode on the Mac blocks `gh pr merge`).
 
 ---
-_Last updated 2026-12-06. Update this file with every change to the app._
+_Last updated 2026-12-14. Update this file with every change to the app._
