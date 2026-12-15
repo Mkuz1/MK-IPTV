@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; media-src * blob: data:; connect-src *; worker-src 'self' blob:; font-src 'self'">
+  <title>MK IPTV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <aside class="side glass">
+    <div class="brand"><img src="icon.png" alt=""><span>MK IPTV</span></div>
+    <nav id="nav">
+      <button data-go="home"><span class="ic">⌂</span>Home</button>
+      <button data-go="live"><span class="ic live-dot">●</span>Live TV</button>
+      <button data-go="movies"><span class="ic">▶</span>Movies</button>
+      <button data-go="series"><span class="ic">▤</span>Series</button>
+      <button data-go="search"><span class="ic">⌕</span>Search</button>
+      <button data-go="favorites"><span class="ic">♥</span>Favorites</button>
+    </nav>
+    <div class="side-bottom">
+      <button data-go="playlists" class="pl-switch" id="plSwitch"><span class="ic">≡</span><span id="plName">Playlists</span></button>
+    </div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true"></div>
+  <div id="player" class="player hidden">
+    <video id="video" playsinline></video>
+    <div class="p-top">
+      <button class="round" id="pBack" title="Back (Esc)">←</button>
+      <div class="p-title"><div id="pTitle"></div><div id="pSub" class="sub"></div></div>
+      <span id="pLive" class="badge-live hidden">LIVE</span>
+    </div>
+    <div class="p-msg hidden" id="pMsg"></div>
+    <div class="p-bottom glass">
+      <button class="round" id="pRew" title="Back 10 s (←)">↺</button>
+      <button class="round big" id="pPlay" title="Play / pause (Space)">❚❚</button>
+      <button class="round" id="pFwd" title="Forward 10 s (→)">↻</button>
+      <span class="time" id="pCur">0:00</span>
+      <input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Seek">
+      <span class="time" id="pDur">0:00</span>
+      <input type="range" id="pVol" min="0" max="100" value="100" aria-label="Volume" class="vol">
+      <button class="round" id="pFull" title="Full screen (F)">⛶</button>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="vendor/hls.min.js"></script>
+  <script src="vendor/mpegts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

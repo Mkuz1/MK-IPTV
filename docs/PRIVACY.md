@@ -1,12 +1,12 @@
 # MK IPTV – Privacy Policy
 
-_Last updated: 19 November 2026_
+_Last updated: 15 December 2026_
 
-MK IPTV is a video player for IPTV services that use the Xtream Codes API, for Android phones, tablets, Google TV and iPhone/iPad. It does not provide any TV channels, movies or series. You connect it to a service you already subscribe to.
+MK IPTV is a video player for IPTV services that use the Xtream Codes API, for Android phones, tablets, Google TV, iPhone/iPad, Mac, Apple TV and Windows. It does not provide any TV channels, movies or series. You connect it to a service you already subscribe to.
 
 ## What the app stores on your device
 
-- **Playlist details you enter**: server address, username and password. On Android the password is encrypted with a key held in the Android Keystore; on iPhone it is kept in the Keychain.
+- **Playlist details you enter**: server address, username and password. On Android the password is encrypted with a key held in the Android Keystore; on iPhone it is kept in the Keychain; on Windows it is encrypted with Windows data protection (DPAPI) for your Windows account. The Windows app has no account sync.
 - **Profiles, favourites, watch progress and settings.**
 - **A cached copy of your provider's channel/movie/series list**, so the app opens quickly.
 - **Downloaded videos**, in the app's private storage.

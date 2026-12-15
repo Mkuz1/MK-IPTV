@@ -20,3 +20,9 @@ app/google-services.json
 ios/MKIPTV/GoogleService-Info.plist
 ios/MKIPTV/Info.plist
 site/dist/
+
+# Windows app (windows/)
+windows/node_modules/
+windows/dist/
+windows/renderer/vendor/
+windows/build/appx/
