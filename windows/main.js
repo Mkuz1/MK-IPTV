@@ -73,12 +73,6 @@ function createWindow() {
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: !SHOTS },
   });
-  if (SHOTS) {
-    // CI screens are small (1024x768): emulate a 1440x900 window at 2x so the shots are 2880x1800 whatever the screen.
-    win.webContents.debugger.attach('1.3');
-    win.webContents.debugger.sendCommand('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
-    win.webContents.debugger.sendCommand('Emulation.setFocusEmulationEnabled', { enabled: true });
-  }
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//i.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file://')) { e.preventDefault(); if (/^https:\/\//i.test(url)) shell.openExternal(url); } });
@@ -120,7 +114,19 @@ app.whenReady().then(() => {
     fs.writeFileSync(path.join(dir, name + '.png'), Buffer.from(r.data, 'base64'));
     return true;
   });
-  ipcMain.handle('shotsMode', () => !!SHOTS);
+  // CI screens are small (1024x768): the shots emulate a 1440x900 window at 2x through DevTools, so they are
+  // 2880x1800 whatever the screen. Set up when the page asks (attaching before the page loads crashes Electron).
+  let emulated = false;
+  ipcMain.handle('shotsMode', async () => {
+    if (SHOTS && win && !emulated) {
+      emulated = true;
+      win.webContents.debugger.attach('1.3');
+      await win.webContents.debugger.sendCommand('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
+      await win.webContents.debugger.sendCommand('Emulation.setFocusEmulationEnabled', { enabled: true });
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    return !!SHOTS;
+  });
   if (SHOTS) setTimeout(() => app.exit(3), 6 * 60 * 1000); // never hang CI
   ipcMain.handle('quit', () => app.quit());
 
