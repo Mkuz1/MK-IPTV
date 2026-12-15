@@ -1,6 +1,6 @@
 # MK IPTV: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-14._
+_Source of truth for this app's claude.ai chat. As of 2026-12-15._
 
 IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liquid glass design. Ships with a public demo playlist.
 
@@ -9,7 +9,8 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 | | |
 |---|---|
 | Versions | Android **1.8.1** (code 21) built 2026-12-14, not yet released; 1.8.0 (code 20) is the latest release; Apple (iOS/iPadOS/Mac Catalyst/tvOS) **1.7.2** live on the App Store (2026-12-05/06) |
-| Platforms | Android phone/tablet, Google TV / Android TV, iPhone, iPad, Mac (Catalyst), **Apple TV** |
+| Platforms | Android phone/tablet, Google TV / Android TV, iPhone, iPad, Mac (Catalyst), **Apple TV**, **Windows** (new, `windows/`, 1.8.1) |
+| Microsoft Store | Name reserved 2026-12-15: **MK IPTV**, Store ID `9NJ2J4GGWXZJ`, identity `MKOUSSA.MKIPTV` (publisher MKOUSSA). Not submitted yet. Package + screenshots built by `windows-store.yml` (change `store/winstore/BUILD`); listing in `store/winstore/listing.json` |
 | App Store | **Live**: id6836639475 (`com.mkuz.mkiptv`), iPhone, iPad, Mac and Apple TV, all four confirmed on the US store page 2026-12-06 ("View in Mac App Store", version 1.7.2) |
 | Google Play | `com.mkuz.iptv`: production access granted; **production release 1.8.0 (code 20) sent for review 2026-12-09**, full rollout, 177 countries + rest of world. Not live yet: no Play badge until the store page is up |
 | Downloads | GitHub releases in this repo (`android-v*`: APK + AAB + version.json; `ios-v*`: IPA). `Mkuz1/mk-iptv-releases` holds the privacy policy and delete-account pages |
@@ -19,6 +20,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Recent changes
 
+- 2026-12-15: **New Windows app** (`windows/`, Electron, Windows 10/11): home, live TV with instant preview, movies, series by season, search, favourites, several Xtream Codes playlists (passwords encrypted with Windows DPAPI), hls.js + mpegts.js player with keyboard shortcuts; the demo playlist opens on first launch. `windows-store.yml` builds the Microsoft Store MSIX, a direct-download installer + portable exe, and real screenshots the app takes of itself (MKIPTV_SHOTS, 1440x900 at 2x), framed with EN/AR/FR captions by `tools/winstore_screens.py`. Mohamad chose to build Windows versions of MK IPTV and MK Draw for the Microsoft Store.
 - 2026-12-14: Android 1.8.1 (code 21): Google TV player, the remote could not leave the -10 s / +10 s buttons (to the seek bar, Next episode, Speed, Lock) because 1.7.9 pulled focus back to the pressed button for about 1.5 s after every press. That pull-back is removed; focus only returns to the last used button when nothing on the controls has had focus for 250 ms (video surface and tap layer stay unfocusable).
 
 - 2026-12-13: New workflow `keep-latest-build.yml`: after each build it deletes older copies of the build files (GitHub Actions artifacts) and keeps only the newest of each, so the account's artifact storage quota doesn't fill up again (it was full on 2026-12-13 and blocked uploads; 803 old artifacts, about 22 GB, were deleted across all repos). Also runs weekly and by hand. GitHub releases are not affected.
@@ -33,6 +35,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Open items
 
+- Microsoft Store: submit MK IPTV for Windows (Store ID 9NJ2J4GGWXZJ) in Partner Center; once live add the Microsoft Store badge on mkiptv.pages.dev and koussa.net, plus a direct Windows download (GitHub release with the installer + portable exe), and tell the MKStaff team.
 - Release Android 1.8.1 (TV remote focus fix) **only after Play production 1.8.0 is live** (Mohamad's decision 2026-12-14: no GitHub release or Play upload before then). Then: Play production update + GitHub release (in-app updater).
 
 - When the Play production release is live: add the "Get it on Google Play" badge (https://play.google.com/store/apps/details?id=com.mkuz.iptv) on mkiptv.pages.dev and koussa.net, add `com.mkuz.iptv` to mk-analyst `play_packages`, tell the MKStaff agents.

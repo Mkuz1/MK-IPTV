@@ -1,0 +1,93 @@
+{
+ "common": {
+  "storeId": "9NJ2J4GGWXZJ",
+  "identity": "MKOUSSA.MKIPTV",
+  "category": "Entertainment",
+  "usesPersonalInfo": true,
+  "privacyUrl": "https://github.com/Mkuz1/MK-IPTV/blob/claude/upbeat-allen-sin4my/docs/PRIVACY.md",
+  "website": "https://mkiptv.pages.dev",
+  "copyright": "© 2026 MK Apps",
+  "developedBy": "MK Apps",
+  "note": "MK IPTV provides no channels or content. It plays the user's own Xtream Codes playlist. A built-in demo playlist (public NASA and Quran streams) opens on first launch for testing."
+ },
+ "locales": {
+  "en-us": {
+   "title": "MK IPTV",
+   "shortDescription": "A beautiful, fast player for your own IPTV service: live TV, movies and series from your Xtream Codes playlist, with instant preview.",
+   "description": "MK IPTV turns your IPTV subscription into a clean, modern TV app for Windows.\n\nBRING YOUR OWN PLAYLIST\nSign in with the Xtream Codes details from your provider (server, username and password). MK IPTV does not sell or include any channels, movies or series: it plays the service you already have.\n\nLIVE TV WITH INSTANT PREVIEW\nBrowse categories and channels side by side and watch a live preview while you choose. Mark your favourites to find them fast.\n\nMOVIES AND SERIES\nPosters, plot, rating and year for every title. Series are organised season by season, with progress bars, and the next episode plays by itself. Resume any movie where you stopped.\n\nA SMOOTH PLAYER\nHLS and MPEG-TS streams, full screen, and keyboard shortcuts (space to play or pause, arrows to seek, F for full screen).\n\nSEARCH EVERYTHING\nOne search box finds channels, movies and series across your playlist.\n\nPRIVATE AND SAFE\nYour playlist password is encrypted with Windows' own data protection. No account, no ads, no tracking.",
+   "features": [
+    "Live TV with instant channel preview",
+    "Movies with plot, rating and resume",
+    "Series organised by season, autoplay next episode",
+    "Works with your own Xtream Codes playlist",
+    "Several playlists, switch in one click",
+    "Favourites and search across everything",
+    "HLS and MPEG-TS streams, full screen",
+    "Keyboard shortcuts for the player",
+    "Passwords encrypted with Windows data protection",
+    "No account, ads or tracking"
+   ],
+   "keywords": [
+    "iptv",
+    "iptv player",
+    "xtream codes",
+    "live tv",
+    "m3u",
+    "tv player",
+    "streaming"
+   ]
+  },
+  "ar-sa": {
+   "title": "MK IPTV",
+   "shortDescription": "مشغّل جميل وسريع لخدمة IPTV الخاصة بك: قنوات مباشرة وأفلام ومسلسلات من قائمة Xtream Codes مع معاينة فورية.",
+   "description": "يحوّل MK IPTV اشتراكك في IPTV إلى تطبيق تلفاز عصري وأنيق على ويندوز.\n\nاستخدم قائمتك الخاصة\nسجّل الدخول ببيانات Xtream Codes من مزوّد خدمتك (الخادم واسم المستخدم وكلمة المرور). لا يبيع MK IPTV ولا يتضمن أي قنوات أو أفلام أو مسلسلات، بل يشغّل الخدمة التي لديك.\n\nبث مباشر مع معاينة فورية\nتصفّح الفئات والقنوات جنبًا إلى جنب وشاهد معاينة مباشرة أثناء الاختيار، وأضف قنواتك المفضلة للوصول إليها بسرعة.\n\nأفلام ومسلسلات\nملصق وقصة وتقييم وسنة لكل عنوان. المسلسلات مرتبة موسمًا بموسم مع أشرطة التقدم، والحلقة التالية تبدأ تلقائيًا. تابع أي فيلم من حيث توقفت.\n\nمشغّل سلس\nبث HLS وMPEG-TS، وملء الشاشة، واختصارات لوحة المفاتيح.\n\nبحث شامل\nمربع بحث واحد يجد القنوات والأفلام والمسلسلات.\n\nخصوصية وأمان\nكلمة مرور قائمتك مشفّرة بحماية بيانات ويندوز. بلا حساب ولا إعلانات ولا تتبّع.",
+   "features": [
+    "بث مباشر مع معاينة فورية للقنوات",
+    "أفلام مع القصة والتقييم والمتابعة",
+    "مسلسلات مرتبة حسب المواسم مع تشغيل الحلقة التالية",
+    "يعمل مع قائمة Xtream Codes الخاصة بك",
+    "عدة قوائم والتبديل بنقرة",
+    "المفضلة والبحث في كل شيء",
+    "بث HLS وMPEG-TS بملء الشاشة",
+    "اختصارات لوحة المفاتيح للمشغّل",
+    "تشفير كلمات المرور بحماية بيانات ويندوز",
+    "بلا حساب ولا إعلانات ولا تتبّع"
+   ],
+   "keywords": [
+    "iptv",
+    "مشغل iptv",
+    "xtream codes",
+    "قنوات مباشرة",
+    "تلفزيون",
+    "أفلام",
+    "مسلسلات"
+   ]
+  },
+  "fr-fr": {
+   "title": "MK IPTV",
+   "shortDescription": "Un lecteur rapide et élégant pour votre service IPTV : TV en direct, films et séries de votre playlist Xtream Codes, avec aperçu instantané.",
+   "description": "MK IPTV transforme votre abonnement IPTV en une application TV moderne et soignée pour Windows.\n\nVOTRE PROPRE PLAYLIST\nConnectez-vous avec les identifiants Xtream Codes de votre fournisseur (serveur, nom d'utilisateur et mot de passe). MK IPTV ne vend ni n'inclut aucune chaîne, film ou série : il lit le service que vous avez déjà.\n\nTV EN DIRECT AVEC APERÇU\nParcourez catégories et chaînes côte à côte et regardez un aperçu en direct pendant que vous choisissez. Ajoutez vos favoris pour les retrouver vite.\n\nFILMS ET SÉRIES\nAffiche, résumé, note et année pour chaque titre. Les séries sont rangées saison par saison, avec barres de progression, et l'épisode suivant démarre tout seul. Reprenez un film là où vous l'avez arrêté.\n\nUN LECTEUR FLUIDE\nFlux HLS et MPEG-TS, plein écran et raccourcis clavier.\n\nRECHERCHE GLOBALE\nUne seule barre trouve chaînes, films et séries.\n\nPRIVÉ ET SÛR\nLe mot de passe de votre playlist est chiffré par la protection des données de Windows. Sans compte, sans pub, sans pistage.",
+   "features": [
+    "TV en direct avec aperçu instantané",
+    "Films avec résumé, note et reprise",
+    "Séries par saison, épisode suivant automatique",
+    "Fonctionne avec votre playlist Xtream Codes",
+    "Plusieurs playlists, changement en un clic",
+    "Favoris et recherche globale",
+    "Flux HLS et MPEG-TS en plein écran",
+    "Raccourcis clavier pour le lecteur",
+    "Mots de passe chiffrés par Windows",
+    "Sans compte, pub ni pistage"
+   ],
+   "keywords": [
+    "iptv",
+    "lecteur iptv",
+    "xtream codes",
+    "tv en direct",
+    "m3u",
+    "films",
+    "séries"
+   ]
+  }
+ }
+}

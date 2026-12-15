@@ -7,9 +7,8 @@ const fs = require('fs');
 const path = require('path');
 
 const STORE = !!process.windowsStore;
-const SHOTS = process.env.MKIPTV_SHOTS; // CI screenshot run: hidden 2x window, the page tours the app and quits
+const SHOTS = process.env.MKIPTV_SHOTS; // CI screenshot run: 1440x900 viewport at 2x (DevTools emulation), the page tours the app and quits
 if (SHOTS) {
-  app.commandLine.appendSwitch('force-device-scale-factor', '2');
   app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
   app.setPath('userData', path.join(SHOTS, 'profile'));
 }
@@ -72,9 +71,14 @@ function createWindow() {
     backgroundColor: '#06070c',
     autoHideMenuBar: true,
     icon: path.join(__dirname, 'build', 'icon.png'),
-    show: !SHOTS,
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, offscreen: !!SHOTS },
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: !SHOTS },
   });
+  if (SHOTS) {
+    // CI screens are small (1024x768): emulate a 1440x900 window at 2x so the shots are 2880x1800 whatever the screen.
+    win.webContents.debugger.attach('1.3');
+    win.webContents.debugger.sendCommand('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
+    win.webContents.debugger.sendCommand('Emulation.setFocusEmulationEnabled', { enabled: true });
+  }
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//i.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file://')) { e.preventDefault(); if (/^https:\/\//i.test(url)) shell.openExternal(url); } });
@@ -112,8 +116,8 @@ app.whenReady().then(() => {
     const dir = SHOTS;
     if (!dir || !win) return false;
     fs.mkdirSync(dir, { recursive: true });
-    const img = await win.webContents.capturePage();
-    fs.writeFileSync(path.join(dir, name + '.png'), img.toPNG());
+    const r = await win.webContents.debugger.sendCommand('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(path.join(dir, name + '.png'), Buffer.from(r.data, 'base64'));
     return true;
   });
   ipcMain.handle('shotsMode', () => !!SHOTS);
