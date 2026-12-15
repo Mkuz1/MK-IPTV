@@ -1,0 +1,142 @@
+# MK IPTV for Windows (windows/): builds the Microsoft Store MSIX package (Store signs it), the direct-download
+# installer + portable exe, and real screenshots taken by the app itself on Windows (MKIPTV_SHOTS: the app opens
+# the built-in demo playlist, tours its screens in a hidden 2x window and quits). Run it by hand, or change
+# store/winstore/BUILD.
+#
+# Outputs: artifacts "winstore-msix", "windows-exe", "winstore-shots", and on branch "winstore-<version>" of this
+# repo the package (95 MB parts) + the captioned Store screenshots (tools/winstore_screens.py), where Partner
+# Center in the browser can fetch them. Delete that branch once the submission is in.
+#
+# Sending to the Store (tools/msstore_submit.py, secrets MSSTORE_TENANT_ID / MSSTORE_CLIENT_ID /
+# MSSTORE_CLIENT_SECRET): run by hand with "submit" ticked, or put [store-submit] in the commit message that
+# changes BUILD. [store-check] in a commit message that changes store/winstore/CHECK only prints the app's state.
+name: Windows Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: Send the new package to the Store for certification
+        type: boolean
+        default: false
+  push:
+    branches: [main, "claude/**"]
+    paths: ["store/winstore/BUILD", "store/winstore/CHECK"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: contains(github.event.head_commit.message, '[store-check]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sign in to the Store API and show the app's state
+        env:
+          MSSTORE_TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
+          MSSTORE_CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
+          MSSTORE_CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+        run: python3 tools/msstore_submit.py check "$(cat store/winstore/STORE_ID)"
+
+  msix:
+    if: ${{ !contains(github.event.head_commit.message, '[store-check]') }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: windows
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install
+        run: |
+          pip install --quiet pillow
+          npm install --no-audit --no-fund
+      - name: Build the MSIX package and the direct-download exe files
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm run dist:store
+          npm run dist:win
+          ls -l dist
+      - name: Take the Store screenshots in the real app
+        run: |
+          export MKIPTV_SHOTS="$PWD/shots"
+          ./node_modules/.bin/electron . || echo "electron exited with $?"
+          ls -l shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winstore-msix
+          path: windows/dist/*.appx
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: windows/dist/*.exe
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winstore-shots
+          path: windows/shots/*.png
+          retention-days: 14
+
+  publish:
+    needs: msix
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: winstore-msix
+          path: in
+      - uses: actions/download-artifact@v4
+        with:
+          name: winstore-shots
+          path: raw
+      - name: Caption the screenshots
+        run: |
+          pip install --quiet pillow
+          WINSTORE_RAW="$PWD/raw" python3 tools/winstore_screens.py
+      - name: Put the package and screenshots on branch winstore-<version>
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./windows/package.json').version")
+          mkdir -p out/package
+          # GitHub refuses files over 100 MB: the package goes up in 95 MB parts, joined in order.
+          split -b 95m -d in/*.appx "out/package/MK-IPTV-$V.appx.part"
+          sha256sum in/*.appx | cut -d' ' -f1 > "out/package/MK-IPTV-$V.appx.sha256"
+          cp -r store/winstore/screenshots out/screenshots
+          cp -r raw out/raw
+          ls -lR out
+          cd out
+          git init -q && git checkout -q -b "winstore-$V" && git add .
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Microsoft Store files for MK IPTV $V"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "winstore-$V"
+          echo "pushed to branch winstore-$V"
+
+  submit:
+    needs: msix
+    if: inputs.submit || contains(github.event.head_commit.message, '[store-submit]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: winstore-msix
+          path: in
+      - name: Send the package to the Microsoft Store for certification
+        env:
+          MSSTORE_TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
+          MSSTORE_CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
+          MSSTORE_CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+        run: python3 tools/msstore_submit.py submit "$(cat store/winstore/STORE_ID)" "$(ls in/*.appx | head -1)"
