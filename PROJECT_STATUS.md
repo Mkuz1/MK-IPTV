@@ -12,13 +12,15 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 | Platforms | Android phone/tablet, Google TV / Android TV, iPhone, iPad, Mac (Catalyst), **Apple TV**, **Windows** (new, `windows/`, 1.8.1) |
 | Microsoft Store | Name reserved 2026-12-15: **MK IPTV**, Store ID `9NJ2J4GGWXZJ`, identity `MKOUSSA.MKIPTV` (publisher MKOUSSA). **1.8.1 submitted 2026-12-15, in certification** (rated 3+, Entertainment). Package + screenshots built by `windows-store.yml` (change `store/winstore/BUILD`); listing in `store/winstore/listing.json` |
 | App Store | **Live**: id6836639475 (`com.mkuz.mkiptv`), iPhone, iPad, Mac and Apple TV, all four confirmed on the US store page 2026-12-06 ("View in Mac App Store", version 1.7.2) |
-| Google Play | `com.mkuz.iptv`: production access granted; **production release 1.8.0 (code 20) sent for review 2026-12-09**, full rollout, 177 countries + rest of world. Not live yet: no Play badge until the store page is up |
+| Google Play | **Live**: https://play.google.com/store/apps/details?id=com.mkuz.iptv (`com.mkuz.iptv`), production 1.8.0 (code 20), confirmed on the public store page 2026-12-16 |
 | Downloads | GitHub releases in this repo (`android-v*`: APK + AAB + version.json; `ios-v*`: IPA). `Mkuz1/mk-iptv-releases` holds the privacy policy and delete-account pages |
 | Website | **https://mkiptv.pages.dev** (`site/`, deploys via `site-deploy.yml`) |
 | Default / deploy branch | **`claude/upbeat-allen-sin4my`** (not main) |
 | Demo server | https://mk-iptv-demo.mk-uz02.workers.dev (`tools/demo-server/`) |
 
 ## Recent changes
+
+- 2026-12-16: **Google Play production 1.8.0 is live** (public store page shows MK IPTV, version 1.8.0, updated Dec 9, 2026).
 
 - 2026-12-15: **New Windows app** (`windows/`, Electron, Windows 10/11): home, live TV with instant preview, movies, series by season, search, favourites, several Xtream Codes playlists (passwords encrypted with Windows DPAPI), hls.js + mpegts.js player with keyboard shortcuts; the demo playlist opens on first launch. `windows-store.yml` builds the Microsoft Store MSIX, a direct-download installer + portable exe, and real screenshots the app takes of itself (MKIPTV_SHOTS, 1440x900 at 2x), framed with EN/AR/FR captions by `tools/winstore_screens.py`. Mohamad chose to build Windows versions of MK IPTV and MK Draw for the Microsoft Store.
 - 2026-12-14: Android 1.8.1 (code 21): Google TV player, the remote could not leave the -10 s / +10 s buttons (to the seek bar, Next episode, Speed, Lock) because 1.7.9 pulled focus back to the pressed button for about 1.5 s after every press. That pull-back is removed; focus only returns to the last used button when nothing on the controls has had focus for 250 ms (video surface and tap layer stay unfocusable).
@@ -51,4 +53,4 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 - **Mohamad merges pull requests himself** (Claude Code's auto mode on the Mac blocks `gh pr merge`).
 
 ---
-_Last updated 2026-12-14. Update this file with every change to the app._
+_Last updated 2026-12-16. Update this file with every change to the app._
