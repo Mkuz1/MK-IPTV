@@ -1,6 +1,6 @@
 # MK IPTV: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-15._
+_Source of truth for this app's claude.ai chat. As of 2026-12-17._
 
 IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liquid glass design. Ships with a public demo playlist.
 
@@ -10,7 +10,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 |---|---|
 | Versions | Android **1.8.1** (code 21) in Play production review since 2026-12-16; 1.8.0 (code 20) live; Apple (iOS/iPadOS/Mac Catalyst/tvOS) **1.7.2** live on the App Store (2026-12-05/06) |
 | Platforms | Android phone/tablet, Google TV / Android TV, iPhone, iPad, Mac (Catalyst), **Apple TV**, **Windows** (new, `windows/`, 1.8.1) |
-| Microsoft Store | Name reserved 2026-12-15: **MK IPTV**, Store ID `9NJ2J4GGWXZJ`, identity `MKOUSSA.MKIPTV` (publisher MKOUSSA). **1.8.1 submitted 2026-12-15, in certification** (rated 3+, Entertainment). Package + screenshots built by `windows-store.yml` (change `store/winstore/BUILD`); listing in `store/winstore/listing.json` |
+| Microsoft Store | Name reserved 2026-12-15: **MK IPTV**, Store ID `9NJ2J4GGWXZJ`, identity `MKOUSSA.MKIPTV` (publisher MKOUSSA). **1.8.1 live since 2026-12-17**: https://apps.microsoft.com/detail/9NJ2J4GGWXZJ (store page verified; rated Everyone/3+, Entertainment). Package + screenshots built by `windows-store.yml` (change `store/winstore/BUILD`); listing in `store/winstore/listing.json` |
 | App Store | **Live**: id6836639475 (`com.mkuz.mkiptv`), iPhone, iPad, Mac and Apple TV, all four confirmed on the US store page 2026-12-06 ("View in Mac App Store", version 1.7.2) |
 | Google Play | **Live**: https://play.google.com/store/apps/details?id=com.mkuz.iptv (`com.mkuz.iptv`), production 1.8.0 (code 20); **1.8.1 (code 21) submitted to production 2026-12-16, in Google review** |
 | Downloads | GitHub releases in this repo (`android-v*`: APK + AAB + version.json; `ios-v*`: IPA). `Mkuz1/mk-iptv-releases` holds the privacy policy and delete-account pages |
@@ -20,6 +20,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Recent changes
 
+- 2026-12-17: **Windows app live on the Microsoft Store** (Mohamad; store page checked): https://apps.microsoft.com/detail/9NJ2J4GGWXZJ. mkiptv.pages.dev gets a Windows card in Get MK IPTV and Windows in the platform list (new `windows-logo` icon in `site/src/icons.json`); koussa.net gets a Windows row with the Microsoft Store button (MK-APPS PR).
 - 2026-12-16: Android **1.8.1 (code 21) submitted to Google Play production** (full rollout, release notes: Google TV remote moves freely between the player buttons, seek bar and Next episode). GitHub release (in-app updater for sideloaded copies) not published yet.
 
 - 2026-12-16: **Google Play production 1.8.0 is live** (public store page shows MK IPTV, version 1.8.0, updated Dec 9, 2026).
@@ -39,7 +40,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Open items
 
-- Microsoft Store: MK IPTV for Windows 1.8.1 is in certification (Store ID 9NJ2J4GGWXZJ); once live (https://apps.microsoft.com/detail/9NJ2J4GGWXZJ) add the Microsoft Store badge on mkiptv.pages.dev and koussa.net, plus a direct Windows download (GitHub release with the installer + portable exe), and tell the MKStaff team.
+- Windows direct download: none yet (the Store is the only way to get the Windows app). To add one, run `windows-store.yml` (it builds the installer + portable exe) and publish them as a GitHub release, then add Installer/Portable buttons next to the Store link.
 - Android 1.8.1: wait for Google's review of the production update; publish the GitHub release (in-app updater for sideloaded TVs/phones) when Mohamad asks.
 
 - When the Play production release is live: add the "Get it on Google Play" badge (https://play.google.com/store/apps/details?id=com.mkuz.iptv) on mkiptv.pages.dev and koussa.net, add `com.mkuz.iptv` to mk-analyst `play_packages`, tell the MKStaff agents.
