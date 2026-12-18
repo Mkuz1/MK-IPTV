@@ -20,6 +20,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Recent changes
 
+- 2026-12-18: **Website SEO** (mkiptv.pages.dev): title 57 chars, description 148 (now names Windows); sitemap lastmod is the build date.
 - 2026-12-17: **Windows app live on the Microsoft Store** (Mohamad; store page checked): https://apps.microsoft.com/detail/9NJ2J4GGWXZJ. mkiptv.pages.dev gets a Windows card in Get MK IPTV and Windows in the platform list (new `windows-logo` icon in `site/src/icons.json`); koussa.net gets a Windows row with the Microsoft Store button (MK-APPS PR).
 - 2026-12-16: Android **1.8.1 (code 21) submitted to Google Play production** (full rollout, release notes: Google TV remote moves freely between the player buttons, seek bar and Next episode). GitHub release (in-app updater for sideloaded copies) not published yet.
 
