@@ -1,0 +1,47 @@
+{
+  "note": "Store listing text refreshed 2026-12-18 (thread \"Refresh all store listings for reach\"). Google Play text is pushed with mk-analyst listing-push/; App Store text goes with the next App Store version.",
+  "googlePlay": {
+    "packageName": "com.mkuz.iptv",
+    "listings": {
+      "en-US": {
+        "title": "MK IPTV: Live TV & VOD Player",
+        "shortDescription": "Play your own IPTV: live TV with EPG, movies, series, downloads. No ads.",
+        "fullDescription": "Your IPTV subscription deserves a better player. MK IPTV turns your Xtream Codes playlist into a cinematic home for live TV, movies and series, on your phone, tablet, Google TV and in the car.\n\nMK IPTV does not provide any content of its own. To try it right away, a demo playlist with one live channel, Al Quran Al Kareem TV (Makkah Live), is included; you can delete it at any time. For everything else you need your own subscription from an IPTV provider.\n\nPlease watch responsibly: we advise you to watch only modest, halal shows and content.\n\nLIVE TV\n• Channels by category, favourites and instant preview\n• Now/next programme guide (EPG) on every channel\n\nMOVIES & SERIES\n• Posters, descriptions, seasons and episodes in a streaming-style library\n• Continue Watching picks up exactly where you stopped, with watched marks on episodes\n• Download movies and episodes to watch offline\n\nTHE PLAYER\n• Subtitles and audio track choice, playback speed, picture-in-picture\n• Cast to Chromecast and Google TV, AirPlay to Apple TV\n• Made for the remote on Google TV and Android TV, and for split-screen car head units\n\nYOUR WAY\n• Several playlists and profiles\n• Optional sync between your devices, with playlist passwords end-to-end encrypted\n• No ads, no tracking, no account needed"
+      },
+      "ar": {
+        "title": "MK IPTV: مشغّل البث المباشر",
+        "shortDescription": "شغّل اشتراك IPTV الخاص بك: قنوات مباشرة ودليل برامج وأفلام ومسلسلات وتنزيل",
+        "fullDescription": "اشتراكك في IPTV يستحق مشغّلًا أفضل. يحوّل MK IPTV قائمة Xtream Codes الخاصة بك إلى مكان أنيق للقنوات المباشرة والأفلام والمسلسلات، على هاتفك وجهازك اللوحي وGoogle TV وفي السيارة.\n\nلا يقدّم MK IPTV أي محتوى خاص به. لتجربته فورًا، توجد قائمة تجريبية فيها قناة مباشرة واحدة، قناة القرآن الكريم (مكة مباشر)، ويمكنك حذفها متى شئت. لكل ما عدا ذلك تحتاج إلى اشتراكك الخاص من مزوّد IPTV.\n\nنوصيك بمشاهدة المحتوى المحتشم والحلال فقط.\n\nالقنوات المباشرة\n• القنوات حسب الفئة، والمفضلة، ومعاينة فورية\n• دليل البرامج (الآن/التالي) لكل قناة\n\nالأفلام والمسلسلات\n• ملصقات وأوصاف ومواسم وحلقات في مكتبة على طريقة منصّات البث\n• «تابع المشاهدة» يكمل من حيث توقفت، مع علامة على الحلقات المشاهدة\n• نزّل الأفلام والحلقات لتشاهدها دون اتصال\n\nالمشغّل\n• اختيار الترجمة ومسار الصوت، وسرعة التشغيل، وصورة داخل صورة\n• البثّ إلى Chromecast وGoogle TV، وAirPlay إلى Apple TV\n• مصمَّم لجهاز التحكم على Google TV وAndroid TV، ولشاشات السيارات المقسومة\n\nعلى طريقتك\n• عدة قوائم وملفات شخصية\n• مزامنة اختيارية بين أجهزتك، وكلمات مرور القوائم مشفّرة بالكامل\n• بلا إعلانات، بلا تتبّع، بلا حساب"
+      },
+      "fr-FR": {
+        "title": "MK IPTV : TV en direct et VOD",
+        "shortDescription": "Votre IPTV : TV en direct avec guide, films, séries, téléchargements. Sans pub.",
+        "fullDescription": "Votre abonnement IPTV mérite un meilleur lecteur. MK IPTV transforme votre playlist Xtream Codes en un espace soigné pour la TV en direct, les films et les séries, sur téléphone, tablette, Google TV et en voiture.\n\nMK IPTV ne fournit aucun contenu. Pour l'essayer tout de suite, une playlist de démonstration avec une chaîne en direct, Al Quran Al Kareem TV (La Mecque en direct), est incluse ; vous pouvez la supprimer à tout moment. Pour le reste, il vous faut votre propre abonnement auprès d'un fournisseur IPTV.\n\nRegardez de façon responsable : nous vous conseillons des programmes pudiques et halal.\n\nTV EN DIRECT\n• Chaînes par catégorie, favoris et aperçu instantané\n• Guide des programmes (EPG) maintenant/ensuite sur chaque chaîne\n\nFILMS ET SÉRIES\n• Affiches, résumés, saisons et épisodes dans une bibliothèque façon streaming\n• « Reprendre » repart exactement où vous vous êtes arrêté, épisodes vus marqués\n• Téléchargez films et épisodes pour les regarder hors ligne\n\nLE LECTEUR\n• Choix des sous-titres et de la piste audio, vitesse de lecture, image dans l'image\n• Diffusion vers Chromecast et Google TV, AirPlay vers Apple TV\n• Pensé pour la télécommande sur Google TV et Android TV, et pour les écrans de voiture en écran partagé\n\nÀ VOTRE FAÇON\n• Plusieurs playlists et profils\n• Synchronisation facultative entre vos appareils, mots de passe des playlists chiffrés de bout en bout\n• Sans pub, sans pistage, sans compte"
+      }
+    }
+  },
+  "appStore": {
+    "bundleId": "com.mkuz.mkiptv",
+    "locales": {
+      "en-US": {
+        "subtitle": "Live TV, movies & series",
+        "keywords": "iptv,xtream,m3u,epg,live tv,vod,stream,tv guide,catch up,tvos,airplay,offline,pip",
+        "promotionalText": "Your own IPTV service, beautifully organized: live TV with a programme guide, movies and series, downloads and sync. Try it now with the built-in demo."
+      },
+      "ar-SA": {
+        "subtitle": "مشغّل قنوات وأفلام ومسلسلات",
+        "keywords": "iptv,xtream,m3u,epg,بث مباشر,قنوات,تلفزيون,افلام,مسلسلات,مشغل,دليل البرامج,تنزيل",
+        "name": "MK IPTV: مشغّل البث المباشر",
+        "promotionalText": "اشتراك IPTV الخاص بك بأجمل ترتيب: قنوات مباشرة مع دليل البرامج، وأفلام ومسلسلات، وتنزيل ومزامنة. جرّبه الآن مع القائمة التجريبية.",
+        "description": "اشتراكك في IPTV يستحق مشغّلًا أفضل. يحوّل MK IPTV قائمة Xtream Codes الخاصة بك إلى مكان أنيق للقنوات المباشرة والأفلام والمسلسلات، على iPhone وiPad وMac وApple TV.\n\nلا يقدّم MK IPTV أي محتوى خاص به. لتجربته فورًا، توجد قائمة تجريبية فيها قناة مباشرة واحدة، قناة القرآن الكريم (مكة مباشر)، ويمكنك حذفها متى شئت. لكل ما عدا ذلك تحتاج إلى اشتراكك الخاص من مزوّد IPTV.\n\nنوصيك بمشاهدة المحتوى المحتشم والحلال فقط.\n\nالقنوات المباشرة\n• القنوات حسب الفئة، والمفضلة\n• دليل البرامج (الآن/التالي) لكل قناة\n\nالأفلام والمسلسلات\n• ملصقات وأوصاف ومواسم وحلقات في مكتبة على طريقة منصّات البث\n• «تابع المشاهدة» يكمل من حيث توقفت، مع علامة على الحلقات المشاهدة\n• نزّل الأفلام والحلقات لتشاهدها دون اتصال\n\nالمشغّل\n• صورة داخل صورة\n• AirPlay إلى Apple TV، والتطبيق نفسه على Apple TV وMac\n\nعلى طريقتك\n• عدة قوائم تشغيل\n• مزامنة اختيارية بين أجهزتك، وكلمات مرور القوائم مشفّرة بالكامل\n• بلا إعلانات، بلا تتبّع، بلا حساب"
+      },
+      "fr-FR": {
+        "subtitle": "Lecteur TV, films et séries",
+        "keywords": "iptv,xtream,m3u,epg,tv en direct,vod,streaming,guide tv,chaînes,lecteur,airplay,hors ligne",
+        "name": "MK IPTV : TV en direct et VOD",
+        "promotionalText": "Votre abonnement IPTV, joliment organisé : TV en direct avec guide des programmes, films et séries, téléchargements et synchronisation. Essayez la démo intégrée.",
+        "description": "Votre abonnement IPTV mérite un meilleur lecteur. MK IPTV transforme votre playlist Xtream Codes en un espace soigné pour la TV en direct, les films et les séries, sur iPhone, iPad, Mac et Apple TV.\n\nMK IPTV ne fournit aucun contenu. Pour l'essayer tout de suite, une playlist de démonstration avec une chaîne en direct, Al Quran Al Kareem TV (La Mecque en direct), est incluse ; vous pouvez la supprimer à tout moment. Pour le reste, il vous faut votre propre abonnement auprès d'un fournisseur IPTV.\n\nRegardez de façon responsable : nous vous conseillons des programmes pudiques et halal.\n\nTV EN DIRECT\n• Chaînes par catégorie, favoris\n• Guide des programmes (EPG) maintenant/ensuite sur chaque chaîne\n\nFILMS ET SÉRIES\n• Affiches, résumés, saisons et épisodes dans une bibliothèque façon streaming\n• « Reprendre » repart exactement où vous vous êtes arrêté, épisodes vus marqués\n• Téléchargez films et épisodes pour les regarder hors ligne\n\nLE LECTEUR\n• Image dans l'image\n• AirPlay vers Apple TV, et l'app elle-même sur Apple TV et Mac\n\nÀ VOTRE FAÇON\n• Plusieurs playlists\n• Synchronisation facultative entre vos appareils, mots de passe des playlists chiffrés de bout en bout\n• Sans pub, sans pistage, sans compte"
+      }
+    }
+  }
+}
