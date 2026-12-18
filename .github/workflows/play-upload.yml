@@ -112,6 +112,7 @@ jobs:
         with:
           name: MK-IPTV-play-aab
           path: app/build/outputs/bundle/playRelease/app-play-release.aab
+          retention-days: 7
 
       - name: Remove signing material
         if: always()
