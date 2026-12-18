@@ -92,7 +92,7 @@ fun MkTheme(content: @Composable () -> Unit) {
     )
 }
 
-/* ---------------- Liquid glass ---------------- */
+/* ---------------- MK Glass ---------------- */
 
 private val rimBrush = Brush.linearGradient(
     0f to Color.White.copy(alpha = .55f), .35f to Color.White.copy(alpha = .10f),
@@ -100,7 +100,7 @@ private val rimBrush = Brush.linearGradient(
     start = Offset.Zero, end = Offset.Infinite,
 )
 
-/** Translucent "liquid glass" surface: tinted fill, specular highlight and a bright rim. */
+/** Translucent "MK Glass" surface: tinted fill, specular highlight and a bright rim. */
 fun Modifier.glass(shape: Shape = RoundedCornerShape(24.dp), tint: Color = Color.White, strength: Float = 1f): Modifier = this
     .clip(shape)
     .background(

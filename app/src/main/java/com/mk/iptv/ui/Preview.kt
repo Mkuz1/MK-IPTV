@@ -67,7 +67,7 @@ sealed interface PreviewTarget {
     data class Series(val item: SeriesItem) : PreviewTarget
 }
 
-/** Netflix-style quick preview: poster, meta, brief description and one-tap actions. */
+/** Quick preview: poster, meta, brief description and one-tap actions. */
 @Composable
 fun PreviewSheet(target: PreviewTarget, session: Session, onDismiss: () -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)

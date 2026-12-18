@@ -375,7 +375,7 @@ class AppFlowScreenshotTest {
         settle(6000)
         shot("10-live-tv")
 
-        // Mac-style columns: pick a category on the left, its channels open on the right.
+        // Columns: pick a category on the left, its channels open on the right.
         click("Sports")
         settle(3000)
         shot("10b-live-category")

@@ -567,7 +567,7 @@ fun TvLive(catalog: Catalog, session: Session) {
     }
     val counts = remember(catalog) { catalog.live.groupingBy { it.categoryId }.eachCount() }
     Row(Modifier.fillMaxSize().padding(24.dp)) {
-        // Category column (Mac Finder-style): focus/OK selects, channels open to the right.
+        // Category column: focus/OK selects, channels open to the right.
         LazyColumn(Modifier.width(210.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             item { TvCategoryRow("All channels", catalog.live.size, cat == "all") { cat = "all" } }
             item { TvCategoryRow("♥ Favorites", favs.count { it.startsWith("live:") }, cat == "fav") { cat = "fav" } }

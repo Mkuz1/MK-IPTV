@@ -1,8 +1,8 @@
 # MK IPTV: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-17._
+_Source of truth for this app's claude.ai chat. As of 2026-12-18._
 
-IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liquid glass design. Ships with a public demo playlist.
+IPTV player for the user's own Xtream Codes playlists, streaming-style UI, MK Glass design. Ships with a public demo playlist.
 
 ## Current state
 
@@ -20,6 +20,8 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, liqui
 
 ## Recent changes
 
+- 2026-12-18: The design is now called **MK Glass** (its old name was another company's design term) in all text, site, store copy and comments (Mohamad's choice). Code identifiers unchanged; no change to how the app looks or works.
+- 2026-12-18: Removed comparisons to other companies' apps from the README, release workflow text and code comments; features are described in our own words. No change to the app's behaviour.
 - 2026-12-18: **Website SEO** (mkiptv.pages.dev): title 57 chars, description 148 (now names Windows); sitemap lastmod is the build date.
 - 2026-12-17: **Windows app live on the Microsoft Store** (Mohamad; store page checked): https://apps.microsoft.com/detail/9NJ2J4GGWXZJ. mkiptv.pages.dev gets a Windows card in Get MK IPTV and Windows in the platform list (new `windows-logo` icon in `site/src/icons.json`); koussa.net gets a Windows row with the Microsoft Store button (MK-APPS PR).
 - 2026-12-16: Android **1.8.1 (code 21) submitted to Google Play production** (full rollout, release notes: Google TV remote moves freely between the player buttons, seek bar and Next episode). GitHub release (in-app updater for sideloaded copies) not published yet.

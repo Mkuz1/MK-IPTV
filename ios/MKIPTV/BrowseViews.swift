@@ -7,7 +7,7 @@ private struct Shelf: Identifiable {
     let series: [SeriesItem]
 }
 
-/// Movies or Series tab: hero, Continue Watching and Netflix-style rows.
+/// Movies or Series tab: hero, Continue Watching and poster rows.
 struct BrowseView: View {
     let movies: Bool
     @EnvironmentObject var store: AppStore
@@ -252,7 +252,7 @@ struct PlaylistMenu: View {
     }
 }
 
-/// Netflix-style quick preview with the brief description.
+/// Quick preview with the brief description.
 struct MoviePreview: View {
     let vod: VodItem
     @EnvironmentObject var store: AppStore

@@ -20,7 +20,7 @@ jobs:
           - version: "1.0.0"
             sha: 8556e1638218adfc1cca663c66cb071d827f83f5
             gradle: ":app:assembleRelease"
-            notes: "First release: Xtream playlists and profiles, Netflix-style Movies/Series/Live TV with liquid-glass design, quick preview, downloads, Chromecast and AirPlay."
+            notes: "First release: Xtream playlists and profiles, poster-row Movies/Series/Live TV with MK Glass design, quick preview, downloads, Chromecast and AirPlay."
           - version: "1.1.0"
             sha: 756b2e7d9218220e8847d7ed1cd9318ea74b2436
             gradle: ":app:assembleRelease"
