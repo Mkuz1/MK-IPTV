@@ -35,7 +35,7 @@ Xtream Codes account on MK IPTV's public demo server, handled exactly like a use
 - **Favorites**: one place for your My List movies and series and your favorite live channels.
 - **Movies & Series tabs**: a hero banner plus streaming-style rows (Continue Watching, My List, Recently Added, Top Rated / Top 10, every genre). Tapping a title opens a glass **quick preview** with the poster, year, runtime, age rating, rating, genre, description, cast and director, plus Play / Trailer / My List / Download.
 - **Series detail**: seasons, episodes with thumbnails and summaries, resume where you left off, auto-play of the next episode.
-- **Live TV**: Mac Finder-style columns.
+- **Live TV**: side-by-side columns (categories, then channels).
   - The left column holds "All channels", "Favorites" and every category with its channel count, plus a filter box.
   - Picking a category opens its channels in the right column, with now/next guide, progress bars, ♡ favorite and a channel filter box.
   - Wide screens add a third column with the live preview and a large now/next panel.

@@ -214,7 +214,7 @@ fun LiveScreen(catalog: Catalog, session: Session) {
                     previewCard(Modifier.heightIn(max = (cfg.screenHeightDp * 0.30f).coerceAtLeast(120f).dp).aspectRatio(16f / 9f))
                 }
             }
-            // Mac Finder-style columns: categories | channels (| preview on wide screens)
+            // Columns: categories | channels (| preview on wide screens)
             Row(Modifier.weight(1f).fillMaxWidth().padding(top = if (threePane) 12.dp else 0.dp)) {
                 LazyColumn(
                     Modifier.width(catWidth).fillMaxHeight(),
@@ -264,7 +264,7 @@ fun LiveScreen(catalog: Catalog, session: Session) {
     }
 }
 
-/** One entry of the category column (Mac Finder-style list). */
+/** One entry of the category column (column list). */
 @Composable
 private fun CategoryRow(name: String, count: Int, selected: Boolean, icon: androidx.compose.ui.graphics.vector.ImageVector? = null, iconTint: Color = Color.White, onClick: () -> Unit) {
     Row(

@@ -22,7 +22,7 @@ extension View {
     func tvDestinations() -> some View { modifier(TVDestinations()) }
 }
 
-/// A focusable poster that lifts on focus (Apple TV card style).
+/// A focusable poster that lifts on focus.
 struct TVPosterLink: View {
     let route: TVRoute
     let url: String?
