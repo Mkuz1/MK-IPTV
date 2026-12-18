@@ -1,4 +1,4 @@
-/* MK IPTV for Windows: dark "liquid glass" look, same palette as the phone and TV apps. */
+/* MK IPTV for Windows: dark "MK Glass" look, same palette as the phone and TV apps. */
 :root {
   --bg: #06070c; --text: #f5f6fa; --sub: rgba(235, 238, 255, .62); --faint: rgba(235, 238, 255, .38);
   --accent: #7cc4ff; --accent2: #b28dff; --live: #ff3b5c; --gold: #ffd36b; --green: #34c77b;

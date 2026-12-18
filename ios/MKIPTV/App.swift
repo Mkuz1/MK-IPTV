@@ -37,7 +37,7 @@ struct MKIPTVApp: App {
     }
 }
 
-// MARK: - Theme & Liquid Glass
+// MARK: - Theme & MK Glass
 
 enum Theme {
     static let bg = Color(red: 0.024, green: 0.027, blue: 0.047)
@@ -49,7 +49,7 @@ enum Theme {
 }
 
 extension View {
-    /// Apple's Liquid Glass on iOS 26+, frosted material on earlier versions.
+    /// The system glass material on iOS 26+, frosted material on earlier versions.
     @ViewBuilder
     func glass(_ radius: CGFloat = 22) -> some View {
         #if compiler(>=6.2)

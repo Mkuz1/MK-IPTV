@@ -1,7 +1,7 @@
 # MK IPTV
 
 An IPTV player for **Xtream Codes** playlists on **Android phones and tablets, Google TV / Android TV, iPhone, iPad
-and Apple Silicon Macs**, with a streaming-style browsing experience and an Apple "liquid glass" inspired design.
+and Apple Silicon Macs**, with a streaming-style browsing experience and an MK Glass design.
 MK IPTV provides no content of its own: it plays the user's own IPTV service.
 
 | Platform | Store | Source |
@@ -49,7 +49,7 @@ Xtream Codes account on MK IPTV's public demo server, handled exactly like a use
 - **Casting**:
   - **Google Cast** (Chromecast, Google TV, Cast-enabled TVs): the cast button in every header and in the player. Playback moves to the TV and back seamlessly.
   - **AirPlay** (Apple TV, AirPlay-enabled TVs): the AirPlay button in the player finds receivers on your Wi-Fi and sends the stream, with play/pause/seek/stop from the phone.
-- **Player**: liquid-glass controls, ±10s, seek bar, playback speed, screen lock, audio & subtitle track selection, aspect ratio (fit/zoom/fill), picture-in-picture, resume position, automatic HLS → MPEG-TS fallback for live channels.
+- **Player**: MK Glass controls, ±10s, seek bar, playback speed, screen lock, audio & subtitle track selection, aspect ratio (fit/zoom/fill), picture-in-picture, resume position, automatic HLS → MPEG-TS fallback for live channels.
 - **Search** across movies, series and channels.
 
 ## iPhone, iPad and Mac features
@@ -266,7 +266,7 @@ app/src/main/java/com/mk/iptv/
   airplay/     Bonjour discovery + AirPlay video session
   player/      PlayerActivity (ExoPlayer / CastPlayer / AirPlay) + glass controls, TV remote scrubbing
   sync/        Firebase sync engine, end-to-end encryption (E2e.kt)
-  ui/          Compose screens (ui/tv for Google TV) and liquid-glass components
+  ui/          Compose screens (ui/tv for Google TV) and MK Glass components
 ios/           iPhone / iPad / Mac app (SwiftUI): App, Browse, Live/Other views, Player, Cast, Downloads, Sync, E2e
 tools/demo-server/  Public demo Xtream server (Cloudflare Worker)
 tools/asc/     App Store Connect API helper
