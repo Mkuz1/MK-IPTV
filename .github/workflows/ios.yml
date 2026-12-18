@@ -67,6 +67,7 @@ jobs:
         with:
           name: MK-IPTV-ios
           path: "*.ipa"
+          retention-days: 3
 
       - name: Report compiler errors (private draft release, for debugging)
         if: failure()

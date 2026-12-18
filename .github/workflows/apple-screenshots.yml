@@ -85,6 +85,7 @@ jobs:
         with:
           name: apple-screenshots
           path: store-assets/apple
+          retention-days: 3
 
       - name: Commit screenshots
         if: always()

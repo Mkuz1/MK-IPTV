@@ -20,6 +20,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, MK Gl
 
 ## Recent changes
 
+- 2026-12-18: **Build files (GitHub Actions artifacts) now expire sooner** so the account's artifact storage stops filling up (it blocked MK Draw and MK Board builds on 18 Dec): 3 days for builds and screenshots, 7 days for store files (Play bundle, Microsoft Store package). Releases are unaffected; download a store file within 7 days of its run. Old artifacts were deleted by hand the same day.
 - 2026-12-18: The design is now called **MK Glass** (its old name was another company's design term) in all text, site, store copy and comments (Mohamad's choice). Code identifiers unchanged; no change to how the app looks or works.
 - 2026-12-18: Removed comparisons to other companies' apps from the README, release workflow text and code comments; features are described in our own words. No change to the app's behaviour.
 - 2026-12-18: **Website SEO** (mkiptv.pages.dev): title 57 chars, description 148 (now names Windows); sitemap lastmod is the build date.
