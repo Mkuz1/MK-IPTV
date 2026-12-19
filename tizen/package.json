@@ -1,0 +1,13 @@
+{
+  "name": "mk-iptv-tizen",
+  "private": true,
+  "description": "MK IPTV for Samsung TV (Tizen)",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node build.js && node test.js",
+    "shots": "node shots.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

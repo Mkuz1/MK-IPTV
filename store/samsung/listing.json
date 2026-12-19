@@ -1,0 +1,47 @@
+{
+  "en": {
+    "title": "MK IPTV",
+    "description": "Your IPTV subscription deserves a better player. MK IPTV turns your Xtream Codes playlist into a cinematic home for live TV, movies and series on your Samsung TV.\n\nMK IPTV does not provide any content of its own. To try it right away, a demo playlist is included, with one live channel, Al Quran Al Kareem TV (Makkah Live), and NASA public-domain films; you can remove it at any time. For everything else you need your own subscription from an IPTV provider.\n\nPlease watch responsibly: we advise you to watch only modest, halal shows and content.\n\nLIVE TV\n• Channels by category, with Favorites\n• Now and next programme guide (EPG) on every channel\n• Change channel with Up/Down or CH +/- while watching\n\nMOVIES & SERIES\n• Posters, descriptions, seasons and episodes in a streaming-style library\n• Continue Watching picks up exactly where you stopped\n• Watched marks on episodes, and the next episode starts by itself\n• My List for the films and series you want to see\n\nMADE FOR THE TV\n• Samsung's own video player: HLS and MPEG-TS live streams, MP4 and MKV films\n• Everything works with the standard remote and the Samsung Smart Remote\n• Search movies, series and channels\n\nYOUR WAY\n• Several Xtream Codes playlists\n• Adult categories hidden by default\n• No ads, no tracking, no account needed: playlists, favorites and progress stay on your TV\n\nAlso on iPhone, iPad, Mac, Apple TV, Android, Google TV and Windows."
+  },
+  "ar": {
+    "title": "MK IPTV",
+    "description": "اشتراكك في IPTV يستحق مشغّلًا أفضل. يحوّل MK IPTV قائمة Xtream Codes الخاصة بك إلى مكان أنيق للقنوات المباشرة والأفلام والمسلسلات على تلفاز سامسونج.\n\nلا يقدّم MK IPTV أي محتوى خاص به. لتجربته فورًا توجد قائمة تجريبية فيها قناة مباشرة واحدة، قناة القرآن الكريم (مكة مباشر)، وأفلام عامة من ناسا، ويمكنك حذفها متى شئت. لكل ما عدا ذلك تحتاج إلى اشتراكك الخاص من مزوّد IPTV.\n\nنوصيك بمشاهدة المحتوى المحتشم والحلال فقط.\n\nالقنوات المباشرة\n• القنوات حسب الفئة، مع المفضلة\n• دليل البرامج (الآن/التالي) لكل قناة\n• غيّر القناة بالأعلى/الأسفل أو CH +/- أثناء المشاهدة\n\nالأفلام والمسلسلات\n• ملصقات وأوصاف ومواسم وحلقات في مكتبة على طراز منصات البث\n• «متابعة المشاهدة» تكمل من حيث توقفت تمامًا\n• علامات الحلقات المشاهدة، والحلقة التالية تبدأ تلقائيًا\n• «قائمتي» للأفلام والمسلسلات التي تريد مشاهدتها\n\nمصمَّم للتلفاز\n• مشغّل الفيديو الخاص بسامسونج: بث HLS وMPEG-TS المباشر، وأفلام MP4 وMKV\n• يعمل كل شيء بجهاز التحكم العادي وبجهاز Samsung Smart Remote\n• ابحث في الأفلام والمسلسلات والقنوات\n\nعلى طريقتك\n• عدة قوائم Xtream Codes\n• فئات البالغين مخفية افتراضيًا\n• بلا إعلانات ولا تتبّع ولا حساب: القوائم والمفضلة والتقدّم تبقى على تلفازك\n\nمتوفر أيضًا على iPhone وiPad وMac وApple TV وأندرويد وGoogle TV وويندوز."
+  },
+  "fr": {
+    "title": "MK IPTV",
+    "description": "Votre abonnement IPTV mérite un meilleur lecteur. MK IPTV transforme votre playlist Xtream Codes en un vrai cinéma pour la TV en direct, les films et les séries, sur votre téléviseur Samsung.\n\nMK IPTV ne fournit aucun contenu. Pour l'essayer tout de suite, une playlist de démonstration est incluse, avec une chaîne en direct, Al Quran Al Kareem TV (La Mecque en direct), et des films de la NASA du domaine public ; vous pouvez la supprimer à tout moment. Pour le reste, il vous faut votre propre abonnement auprès d'un fournisseur IPTV.\n\nRegardez de façon responsable : nous vous conseillons de ne regarder que des programmes et contenus pudiques et halal.\n\nTV EN DIRECT\n• Chaînes par catégorie, avec Favoris\n• Guide des programmes en cours et à suivre (EPG) sur chaque chaîne\n• Changez de chaîne avec Haut/Bas ou CH +/- pendant le visionnage\n\nFILMS ET SÉRIES\n• Affiches, résumés, saisons et épisodes dans une bibliothèque façon streaming\n• Reprendre la lecture repart exactement là où vous vous êtes arrêté\n• Épisodes marqués comme vus, et l'épisode suivant démarre tout seul\n• Ma liste pour les films et séries à voir\n\nPENSÉ POUR LA TV\n• Le lecteur vidéo de Samsung : direct HLS et MPEG-TS, films MP4 et MKV\n• Tout fonctionne avec la télécommande standard et la Samsung Smart Remote\n• Recherche dans les films, séries et chaînes\n\nÀ VOTRE FAÇON\n• Plusieurs playlists Xtream Codes\n• Catégories pour adultes masquées par défaut\n• Sans publicité, sans pistage, sans compte : playlists, favoris et progression restent sur votre TV\n\nAussi sur iPhone, iPad, Mac, Apple TV, Android, Google TV et Windows."
+  },
+  "_samsung": {
+    "note": "Samsung TV Seller Office listing. Default language English; the title must match <name> in tizen/config.xml.in. Images in this folder; package from tizen/ (README).",
+    "tizen_app_id": "MKIPTVtv01.MKIPTV",
+    "service_category": "Videos",
+    "price": "Free (no Samsung Checkout, no in-app ads)",
+    "age_rating": "All ages (the app has no content; adult categories hidden by default)",
+    "app_languages": [
+      "English"
+    ],
+    "privacy_policy_url": "https://github.com/Mkuz1/mk-iptv-releases/blob/main/PRIVACY.md",
+    "homepage": "https://mkiptv.pages.dev",
+    "support_email": "mkoussa1989@gmail.com",
+    "seller": "MK Apps (Mkoussa)",
+    "app_feature_info": "Player: AVPlay (Samsung), HLS and MPEG-TS live, MP4/MKV progressive, no DRM, no subtitles in this version",
+    "test_account": "Built-in demo playlist (Try the demo playlist on the first screen). Manual entry: server https://mk-iptv-demo.mk-uz02.workers.dev, username demo, password demo",
+    "tags": {
+      "en": "iptv, xtream codes, live tv, epg, movies, series, player",
+      "ar": "iptv, xtream, قنوات مباشرة, دليل البرامج, أفلام, مسلسلات",
+      "fr": "iptv, xtream codes, tv en direct, epg, films, séries"
+    },
+    "screenshots": [
+      "screenshots/1-live.jpg",
+      "screenshots/2-movies.jpg",
+      "screenshots/3-movie.jpg",
+      "screenshots/4-episodes.jpg"
+    ],
+    "images": {
+      "icon_512x423": "icon-512x423.png",
+      "icon_1920x1080_logo": "logo-1920x1080.png",
+      "icon_1920x1080_background": "icon-background-1920x1080.png",
+      "background_1920x1080": "background-1920x1080.jpg"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # MK IPTV: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-18._
+_Source of truth for this app's claude.ai chat. As of 2026-12-19._
 
 IPTV player for the user's own Xtream Codes playlists, streaming-style UI, MK Glass design. Ships with a public demo playlist.
 
@@ -11,6 +11,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, MK Gl
 | Versions | Android **1.8.1** (code 21) in Play production review since 2026-12-16; 1.8.0 (code 20) live; Apple (iOS/iPadOS/Mac Catalyst/tvOS) **1.7.2** live on the App Store (2026-12-05/06) |
 | Platforms | Android phone/tablet, Google TV / Android TV, iPhone, iPad, Mac (Catalyst), **Apple TV**, **Windows** (new, `windows/`, 1.8.1) |
 | Microsoft Store | Name reserved 2026-12-15: **MK IPTV**, Store ID `9NJ2J4GGWXZJ`, identity `MKOUSSA.MKIPTV` (publisher MKOUSSA). **1.8.1 live since 2026-12-17**: https://apps.microsoft.com/detail/9NJ2J4GGWXZJ (store page verified; rated Everyone/3+, Entertainment). Package + screenshots built by `windows-store.yml` (change `store/winstore/BUILD`); listing in `store/winstore/listing.json` |
+| Samsung TV | **Ready, not submitted** (2026-12-19): new Tizen web app in `tizen/` (the Apple TV design for the Samsung remote, Samsung AVPlay player), Samsung TVs 2018+ (Tizen 4.0+). Tizen app ID `MKIPTVtv01.MKIPTV`, version 1.8.1, signed .wgt. Seller Office listing EN/AR/FR, icons and 4 screenshots in `store/samsung/`; testers use the built-in demo playlist |
 | App Store | **Live**: id6836639475 (`com.mkuz.mkiptv`), iPhone, iPad, Mac and Apple TV, all four confirmed on the US store page 2026-12-06 ("View in Mac App Store", version 1.7.2) |
 | Google Play | **Live**: https://play.google.com/store/apps/details?id=com.mkuz.iptv (`com.mkuz.iptv`), production 1.8.0 (code 20); **1.8.1 (code 21) submitted to production 2026-12-16, in Google review** |
 | Downloads | GitHub releases in this repo (`android-v*`: APK + AAB + version.json; `ios-v*`: IPA). `Mkuz1/mk-iptv-releases` holds the privacy policy and delete-account pages |
@@ -20,6 +21,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, MK Gl
 
 ## Recent changes
 
+- 2026-12-19: **Samsung TV (Tizen) app** (Mohamad asked for Azkar, Mushaf and MK IPTV on Samsung TVs, nothing submitted without his permission): `tizen/`, plain JS for Tizen 4 (Chromium 56). Welcome with Add playlist / Try the demo playlist; Live TV (categories, Favorites with ♡ beside each channel, now/next EPG), Movies and Series shelves (Continue Watching, My List, Recently Added, Top Rated, categories), movie and series pages (resume, seasons, episodes, watched marks), Favorites, Search (TV keyboard), Settings (playlists, refresh, hide adult). Player: Samsung AVPlay, live HLS with MPEG-TS fallback, ±10 s, Up/Down or CH +/- change channel, next episode starts by itself, pauses when the app is left. Data stays on the TV (no sync yet, no subtitle/audio track choice yet). `tizen/test.js`: 40 checks against the demo server with a stand-in AVPlay, all pass; CI `tizen.yml`.
 - 2026-12-18: **Store listings refreshed for reach** (Mohamad: every listing should show all features in a catchy way with better store SEO). Google Play: title "MK IPTV: Live TV & VOD Player", new short/full text, new Arabic and French listings. App Store: subtitle "Live TV, movies & series", new keywords (dropped "quran"), promo text, Arabic and French listings for the next version. All text in `store/listing-refresh.json`.
 - 2026-12-18: **Build files (GitHub Actions artifacts) now expire sooner** so the account's artifact storage stops filling up (it blocked MK Draw and MK Board builds on 18 Dec): 3 days for builds and screenshots, 7 days for store files (Play bundle, Microsoft Store package). Releases are unaffected; download a store file within 7 days of its run. Old artifacts were deleted by hand the same day.
 - 2026-12-18: The design is now called **MK Glass** (its old name was another company's design term) in all text, site, store copy and comments (Mohamad's choice). Code identifiers unchanged; no change to how the app looks or works.
@@ -45,6 +47,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, MK Gl
 
 ## Open items
 
+- Samsung TV: not submitted. Needs Mohamad's go and a Samsung Seller Office account (a Public/individual seller can only publish in the US; worldwide needs Partner status). Signed with a Tizen author certificate ("MK Apps", made 2026-12-19, kept with the signing keys); every update must use the same certificate. Installing a test build on a Samsung TV in Developer Mode needs a Samsung certificate instead (Tizen Studio Certificate Manager, Samsung account sign-in).
 - Windows direct download: none yet (the Store is the only way to get the Windows app). To add one, run `windows-store.yml` (it builds the installer + portable exe) and publish them as a GitHub release, then add Installer/Portable buttons next to the Store link.
 - Android 1.8.1: wait for Google's review of the production update; publish the GitHub release (in-app updater for sideloaded TVs/phones) when Mohamad asks.
 
