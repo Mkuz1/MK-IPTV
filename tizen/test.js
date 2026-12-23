@@ -7,6 +7,9 @@ const { chromium } = require(require.resolve("playwright", { paths: [__dirname, 
 const URL0 = "file://" + path.join(__dirname, "dist", "index.html");
 let failed = 0;
 const ok = (c, m) => { console.log((c ? "ok   " : "FAIL ") + m); if (!c) failed++; };
+// Seller Office rejects a package whose <widget version> is not [0-255].[0-255].[0-65535].
+{ const cfg = require("fs").readFileSync(require("path").join(__dirname, "dist", "config.xml"), "utf8"), v = (cfg.match(/<widget[^>]*\sversion="([^"]*)"/) || [])[1];
+  ok(!cfg.includes("@VERSION@") && /^\d{1,3}\.\d{1,3}\.\d{1,5}$/.test(v || ""), "config.xml version is filled in: " + v); }
 
 (async () => {
   const tmp = path.join(os.tmpdir(), "mkiptv-demo-worker.mjs");

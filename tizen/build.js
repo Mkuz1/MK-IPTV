@@ -16,6 +16,6 @@ fs.mkdirSync(path.join(OUT, "fonts"), { recursive: true });
   fs.copyFileSync(path.join(__dirname, "assets", "icon.png"), path.join(OUT, "icon.png"));
   fs.copyFileSync(path.join(__dirname, "assets", "icon-512x423.png"), path.join(OUT, "tizen-icon.png"));
   fs.copyFileSync(path.join(ROOT, "tools", "fonts", "inter.ttf"), path.join(OUT, "fonts", "inter.ttf"));
-  fs.writeFileSync(path.join(OUT, "config.xml"), fs.readFileSync(path.join(__dirname, "config.xml.in"), "utf8").replace("@VERSION@", version));
+  fs.writeFileSync(path.join(OUT, "config.xml"), fs.readFileSync(path.join(__dirname, "config.xml.in"), "utf8").split("@VERSION@").join(version));
   console.log(`dist/ ready: MK IPTV ${version} for Samsung TV`);
 })().catch(e => { console.error(e); process.exit(1); });
