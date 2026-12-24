@@ -1,6 +1,6 @@
 # MK IPTV: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-19._
+_Source of truth for this app's claude.ai chat. As of 2026-12-24._
 
 IPTV player for the user's own Xtream Codes playlists, streaming-style UI, MK Glass design. Ships with a public demo playlist.
 
@@ -21,6 +21,7 @@ IPTV player for the user's own Xtream Codes playlists, streaming-style UI, MK Gl
 
 ## Recent changes
 
+- 2026-12-24: **iPhone Duo** (Mohamad: make every live app work on it and say so on the App Store). Tested in the iPhone Duo simulator, open and closed; a playing movie continues when the phone folds. Fixed a dark strip at the side of the background. App Store text (EN, AR, FR) mentions iPhone Duo; Duo screenshots in `store/appstore/screenshots/iphone-duo`. Not released: the fix needs the next App Store version, and the Duo screenshots and text go with it.
 - 2026-12-23: **Samsung TV: SUBMITTED to Samsung Seller Office** (Mohamad asked to publish; Seller Office app id 3202612053563), US only (Public seller), 46 model groups 2022-2026 TVs incl. licensed (LIC) models, free, optional update, release with minor defects allowed, rollout 100% once Samsung's verification passes. Rating 12+ (Mohamad chose), category Videos, Player info AVPlay/HLS/MPEG-TS, testers use the demo playlist.
 - 2026-12-23: **Samsung TV: fix the package version + Samsung certificate.** Seller Office's pre-test rejected the first upload: `config.xml` still said `version="@VERSION@"` because the build replaced only the first `@VERSION@` (the one in the comment). The build now replaces every one, and `tizen/test.js` checks the version is a number. Mohamad made a Seller Office account (Public seller, US only) and a Samsung author certificate (profile "MKApps", Samsung VD Author CA, valid to 2027-12-23, backed up in ~/keys/samsung-tv-MKApps on his Mac); the Tizen-CA certificate from 12-19 is not used (that CA expires 2027-01-01). Packages are signed on his Mac.
 - 2026-12-19: **Samsung TV (Tizen) app** (Mohamad asked for Azkar, Mushaf and MK IPTV on Samsung TVs, nothing submitted without his permission): `tizen/`, plain JS for Tizen 4 (Chromium 56). Welcome with Add playlist / Try the demo playlist; Live TV (categories, Favorites with ♡ beside each channel, now/next EPG), Movies and Series shelves (Continue Watching, My List, Recently Added, Top Rated, categories), movie and series pages (resume, seasons, episodes, watched marks), Favorites, Search (TV keyboard), Settings (playlists, refresh, hide adult). Player: Samsung AVPlay, live HLS with MPEG-TS fallback, ±10 s, Up/Down or CH +/- change channel, next episode starts by itself, pauses when the app is left. Data stays on the TV (no sync yet, no subtitle/audio track choice yet). `tizen/test.js`: 40 checks against the demo server with a stand-in AVPlay, all pass; CI `tizen.yml`.

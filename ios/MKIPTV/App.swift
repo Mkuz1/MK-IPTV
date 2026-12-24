@@ -70,11 +70,22 @@ struct AmbientBackground: View {
     var body: some View {
         ZStack {
             Theme.bg
-            Circle().fill(Color(red: 0.42, green: 0.3, blue: 1.0).opacity(0.45)).frame(width: 420).blur(radius: 120).offset(x: -140, y: -260)
-            Circle().fill(Theme.pink.opacity(0.3)).frame(width: 380).blur(radius: 130).offset(x: 170, y: 120)
-            Circle().fill(Color(red: 0.17, green: 0.76, blue: 1.0).opacity(0.3)).frame(width: 380).blur(radius: 130).offset(x: -60, y: 420)
+            glow(Color(red: 0.42, green: 0.3, blue: 1.0), 0.45, radius: 520).offset(x: -140, y: -260)
+            glow(Theme.pink, 0.3, radius: 528).offset(x: 170, y: 120)
+            glow(Color(red: 0.17, green: 0.76, blue: 1.0), 0.3, radius: 528).offset(x: -60, y: 420)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
         .ignoresSafeArea()
+    }
+
+    /// A soft round light. Drawn as a gradient with the falloff of a blurred circle: a real blur is cut off at its
+    /// edge, which showed as a darker strip down the side of iPhone Duo's screens.
+    private func glow(_ color: Color, _ opacity: Double, radius: CGFloat) -> some View {
+        let falloff = [0.722, 0.691, 0.604, 0.479, 0.341, 0.215, 0.119, 0.057, 0.024, 0.009, 0]
+        let stops = falloff.enumerated().map { Gradient.Stop(color: color.opacity(opacity * $1), location: CGFloat($0) / 10) }
+        return RadialGradient(stops: stops, center: .center, startRadius: 0, endRadius: radius)
+            .frame(width: radius * 2, height: radius * 2)
     }
 }
 
