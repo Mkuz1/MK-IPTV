@@ -322,6 +322,10 @@ private struct PlayerOverlay: View {
                 }
             }
             .padding(.horizontal, 16).padding(.top, 52)   // below the system player's own top controls
+            .background {
+                // the title lies on the picture when the video fills the half above the fold
+                if halfFolded { LinearGradient(colors: [.black.opacity(0.75), .clear], startPoint: .top, endPoint: .bottom).padding(.bottom, -30).allowsHitTesting(false) }
+            }
             if let d = model.castingTo {
                 Label("Playing on \(d)", systemImage: "tv.badge.wifi").font(.callout.weight(.semibold)).padding(14).glass(18).padding(.top, 60)
             }

@@ -76,6 +76,8 @@ struct GuideView: View {
                     grid(channels, start: from.date)
                 }
             }
+            // Not touching the safe area keeps the hours from scrolling under iPhone Duo's buttons at the side.
+            .padding(.trailing, 1)
             .background(AmbientBackground())
             .toolbar { ToolbarItem(placement: .topBarTrailing) { categories(cat) } }
             .sheet(item: $picked) { p in
