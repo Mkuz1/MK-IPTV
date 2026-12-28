@@ -19,6 +19,7 @@ struct HalfFoldedPanel: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .foregroundStyle(.white)
         .background(AmbientBackground())
+        .clipped()   // the background reaches past its safe areas, which would cover the video above the fold
     }
 
     private var queue: some View {

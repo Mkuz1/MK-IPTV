@@ -42,8 +42,8 @@ shot() { # <file> [KEY=value ...]: opens the app with those settings and takes t
 }
 
 device duo "iPhone Duo" && {
+  WAIT=40 shot live MK_TAB=live   # the first start on a new simulator is slow
   WAIT=30 shot guide MK_TAB=live MK_GUIDE=1
-  shot live MK_TAB=live
   WAIT=25 shot half-live MK_PLAY=live MK_FOLD=1
   WAIT=25 shot half-film MK_PLAY=movie MK_FOLD=1
   shot player MK_PLAY=live

@@ -264,7 +264,7 @@ struct PlayerScreen: View {
                     if let fold {
                         HalfFoldedPanel(model: m)
                             .frame(width: geo.size.width, height: geo.size.height - fold.maxY)
-                            .offset(y: fold.maxY)
+                            .padding(.top, fold.maxY)
                             .transition(.opacity)
                     }
                 }
