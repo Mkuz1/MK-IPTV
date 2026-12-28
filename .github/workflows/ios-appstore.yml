@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   upload:
-    runs-on: macos-15
+    runs-on: xcode-27   # iPhone Duo's fold needs the iOS 27.1 SDK
     env:
       BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID || 'com.mkuz.mkiptv' }}
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -63,11 +63,8 @@ jobs:
           for v in TEAM_ID ISSUER_ID KEY_ID API_KEY; do [ -n "${!v}" ] || missing="$missing $v"; done
           if [ -n "$missing" ]; then echo "::error::Missing secrets:$missing (see the header of ios-appstore.yml)"; exit 1; fi
 
-      - name: Select newest Xcode
-        run: |
-          X=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
-          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
-          xcodebuild -version
+      - name: Select Xcode 27.1
+        run: tools/select_xcode.sh
 
       - name: Firebase config (account sync)
         env:

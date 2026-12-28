@@ -10,21 +10,22 @@ on:
         description: "Publish the .ipa as a GitHub release"
         type: boolean
         default: false
+      screens:
+        description: "Also take Simulator screenshots (TV guide, half-folded player), pushed to the ios-shots branch"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: xcode-27   # GitHub's Xcode 27 image: iPhone Duo's fold needs the iOS 27.1 SDK
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select newest Xcode
-        run: |
-          X=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
-          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
-          xcodebuild -version
+      - name: Select Xcode 27.1
+        run: tools/select_xcode.sh
 
       - name: Firebase config (account sync)
         env:
@@ -96,3 +97,29 @@ jobs:
             gh release create "ios-v$VERSION" "$IPA" --prerelease --title "MK IPTV for iPhone $VERSION (unsigned)" \
               --notes "Unsigned iPhone/iPad build. Install with AltStore or Sideloadly (signs it with your Apple ID)." --repo "$GITHUB_REPOSITORY"
           fi
+
+  screens:
+    if: inputs.screens
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 27.1
+        run: tools/select_xcode.sh
+      - name: Debug build for the Simulator
+        working-directory: ios
+        run: |
+          brew install xcodegen && xcodegen generate
+          xcodebuild -project MKIPTV.xcodeproj -scheme MKIPTV -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > sim.log 2>&1 \
+            || { grep -E "error:" sim.log | sort -u | head -60; tail -5 sim.log; exit 1; }
+      - name: Screenshots
+        run: tools/ios-shots.sh ios/build/Build/Products/Debug-iphonesimulator/MKIPTV.app "$RUNNER_TEMP/shots"
+      - name: Push to the ios-shots branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/shots" && git init -q && git checkout -q -b ios-shots && git add . \
+            && git -c user.name=ci -c user.email=ci@localhost commit -qm "iPhone screenshots ${GITHUB_SHA::7}" \
+            && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ios-shots

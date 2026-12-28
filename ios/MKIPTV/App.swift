@@ -70,11 +70,22 @@ struct AmbientBackground: View {
     var body: some View {
         ZStack {
             Theme.bg
-            Circle().fill(Color(red: 0.42, green: 0.3, blue: 1.0).opacity(0.45)).frame(width: 420).blur(radius: 120).offset(x: -140, y: -260)
-            Circle().fill(Theme.pink.opacity(0.3)).frame(width: 380).blur(radius: 130).offset(x: 170, y: 120)
-            Circle().fill(Color(red: 0.17, green: 0.76, blue: 1.0).opacity(0.3)).frame(width: 380).blur(radius: 130).offset(x: -60, y: 420)
+            glow(Color(red: 0.42, green: 0.3, blue: 1.0), 0.45, radius: 520).offset(x: -140, y: -260)
+            glow(Theme.pink, 0.3, radius: 528).offset(x: 170, y: 120)
+            glow(Color(red: 0.17, green: 0.76, blue: 1.0), 0.3, radius: 528).offset(x: -60, y: 420)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
         .ignoresSafeArea()
+    }
+
+    /// A soft round light. Drawn as a gradient with the falloff of a blurred circle: a real blur is cut off at its
+    /// edge, which showed as a darker strip down the side of iPhone Duo's screens.
+    private func glow(_ color: Color, _ opacity: Double, radius: CGFloat) -> some View {
+        let falloff = [0.722, 0.691, 0.604, 0.479, 0.341, 0.215, 0.119, 0.057, 0.024, 0.009, 0]
+        let stops = falloff.enumerated().map { Gradient.Stop(color: color.opacity(opacity * $1), location: CGFloat($0) / 10) }
+        return RadialGradient(stops: stops, center: .center, startRadius: 0, endRadius: radius)
+            .frame(width: radius * 2, height: radius * 2)
     }
 }
 
@@ -180,6 +191,14 @@ struct RootView: View {
         .modifier(Toast(text: $store.toast))
         .environment(\.play, PlayAction { req in player = req })
         .fullScreenCover(item: $player) { req in PlayerScreen(request: req).environmentObject(store) }
+        #if DEBUG
+        .task(id: store.catalog?.loadedAt) {
+            // Screenshots of the player: MK_PLAY=live opens the third channel, MK_PLAY=movie the first film.
+            guard let what = ProcessInfo.processInfo.environment["MK_PLAY"], let cat = store.catalog, player == nil else { return }
+            if what == "live" { player = PlayerRequest(items: store.liveItems(cat.live), index: min(2, cat.live.count - 1)) }
+            if what == "movie", let v = cat.vod.first, let it = store.movieItem(v) { player = PlayerRequest(items: [it], index: 0) }
+        }
+        #endif
         #if DEBUG && targetEnvironment(macCatalyst)
         .onAppear {
             // Store screenshots: a fixed 1440x900 window.

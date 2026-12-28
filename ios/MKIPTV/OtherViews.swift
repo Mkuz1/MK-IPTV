@@ -12,13 +12,23 @@ struct LiveTVView: View {
     @State private var chQuery = ""
     @State private var selectedId: Int?
     @StateObject private var preview = LivePreviewModel()
+    @State private var showGuide = LiveTVView.openGuide
+
+    /// Debug builds can open the TV guide at once (MK_TAB=live MK_GUIDE=1), used for screenshots.
+    private static var openGuide: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.environment["MK_GUIDE"] != nil
+        #else
+        return false
+        #endif
+    }
 
     var body: some View {
         NavigationStack {
             CatalogGate { cat in
                 let cats = cat.liveCategories.filter { !AppStore.isAdult($0.name) }
                 let counts = Dictionary(grouping: cat.live, by: { $0.categoryId ?? "" }).mapValues(\.count)
-                let channels = channelsFor(cat, cats)
+                let channels = store.liveChannels(cat)
                 // Keep playing the chosen channel while browsing other categories.
                 let selected = selectedId.flatMap { id in cat.live.first { $0.id == id } } ?? cat.live.first
                 let wide = sizeClass == .regular
@@ -81,14 +91,18 @@ struct LiveTVView: View {
                 }
                 .searchable(text: $chQuery, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Find channel")
                 .background(AmbientBackground())
-                .task(id: "\(selected?.id ?? -1)-\(showPreview)") {
-                    guard showPreview, let ch = selected, let url = store.liveItems([ch]).first?.url else { preview.stop(); return }
+                .task(id: "\(selected?.id ?? -1)-\(showPreview)-\(showGuide)") {
+                    guard showPreview, !showGuide, let ch = selected, let url = store.liveItems([ch]).first?.url else { preview.stop(); return }
                     preview.load(url)
                 }
             }
             .navigationTitle("Live TV")
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(isPresented: $showGuide) { GuideView() }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showGuide = true } label: { Label("TV guide", systemImage: "calendar.day.timeline.left") }
+                }
                 ToolbarItem(placement: .topBarTrailing) { AirPlayButton().frame(width: 30, height: 30).accessibilityLabel("AirPlay") }
                 ToolbarItem(placement: .topBarTrailing) { CastButton() }
                 ToolbarItem(placement: .topBarTrailing) { RefreshButton() }
@@ -110,15 +124,6 @@ struct LiveTVView: View {
         case "all": return "All channels"
         case "fav": return "Favorites"
         default: return cats.first { $0.id == store.liveCategory }?.name ?? "Channels"
-        }
-    }
-
-    private func channelsFor(_ cat: Catalog, _ cats: [MediaCategory]) -> [LiveChannel] {
-        let allowed = Set(cats.map(\.id))
-        switch store.liveCategory {
-        case "all": return cat.live.filter { $0.categoryId == nil || allowed.contains($0.categoryId!) }
-        case "fav": return store.favorites.compactMap { k in k.hasPrefix("live:") ? cat.live.first(where: { "live:\($0.id)" == k }) : nil }
-        default: return cat.live.filter { $0.categoryId == store.liveCategory }
         }
     }
 
@@ -284,15 +289,7 @@ struct ChannelRow: View {
         HStack(spacing: 10) {
             Button(action: onTap) {
                 HStack(spacing: 10) {
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 12).fill(LinearGradient(colors: [Theme.accent.opacity(0.6), Color.purple.opacity(0.5)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                        Text(channel.name.split(separator: " ").prefix(3).map { String($0.prefix(1)) }.joined().uppercased()).font(.caption.weight(.black))
-                        if let l = channel.logo, let u = URL(string: l) {
-                            AsyncImage(url: u) { $0.resizable().scaledToFit().padding(5).background(Color(white: 0.1)) } placeholder: { Color.clear }
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
-                        }
-                    }
-                    .frame(width: compact ? 42 : 52, height: compact ? 42 : 52)
+                    ChannelLogo(name: channel.name, logo: channel.logo, size: compact ? 42 : 52)
                     VStack(alignment: .leading, spacing: 3) {
                         Text("\(channel.num > 0 ? "\(channel.num) · " : "")\(channel.name)").font(.caption).foregroundStyle(Theme.sub).lineLimit(1)
                         Text(epg.first?.title ?? channel.name).font(.subheadline.bold()).lineLimit(1)
