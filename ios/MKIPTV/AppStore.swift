@@ -31,6 +31,7 @@ final class AppStore: ObservableObject {
     private var vodInfoCache: [Int: VodInfo] = [:]
     private var seriesInfoCache: [Int: SeriesInfo] = [:]
     private var epgCache: [Int: (Date, [EpgEntry])] = [:]
+    private var guideCache: [Int: (Date, [EpgEntry])] = [:]
 
     private let fm = FileManager.default
     private var dir: URL {
@@ -161,7 +162,7 @@ final class AppStore: ObservableObject {
         let cat = try await XtreamAPI.catalog(c)
         if cat.live.isEmpty && cat.vod.isEmpty && cat.series.isEmpty { throw XtreamError.login("The server returned an empty library") }
         store(cat, for: p.id)
-        vodInfoCache = [:]; seriesInfoCache = [:]; epgCache = [:]
+        vodInfoCache = [:]; seriesInfoCache = [:]; epgCache = [:]; guideCache = [:]
         return "Library updated · \(cat.live.count) channels · \(cat.vod.count) movies · \(cat.series.count) series"
     }
 
@@ -193,6 +194,16 @@ final class AppStore: ObservableObject {
         guard let c = creds() else { return [] }
         let list = Array(await XtreamAPI.shortEpg(c, streamId).prefix(2))
         epgCache[streamId] = (Date(), list)
+        return list
+    }
+
+    /// A channel's programmes from now on, for the TV guide (kept for half an hour).
+    func guide(_ streamId: Int) async -> [EpgEntry] {
+        if let cached = guideCache[streamId], Date().timeIntervalSince(cached.0) < 1800 { return cached.1 }
+        guard let c = creds() else { return [] }
+        let list = await XtreamAPI.fullEpg(c, streamId)
+        guard !Task.isCancelled else { return list }   // scrolled away: a cut-off answer isn't an empty guide
+        guideCache[streamId] = (Date(), list)
         return list
     }
 
@@ -262,6 +273,17 @@ final class AppStore: ObservableObject {
     }
 
     /// iPhone's player plays HLS for live TV (MPEG-TS isn't supported by AVPlayer).
+    /// The channels of the category chosen on the Live TV screen.
+    func liveChannels(_ cat: Catalog) -> [LiveChannel] {
+        switch liveCategory {
+        case "all":
+            let allowed = Set(cat.liveCategories.filter { !AppStore.isAdult($0.name) }.map(\.id))
+            return cat.live.filter { $0.categoryId == nil || allowed.contains($0.categoryId!) }
+        case "fav": return favorites.compactMap { k in k.hasPrefix("live:") ? cat.live.first(where: { "live:\($0.id)" == k }) : nil }
+        default: return cat.live.filter { $0.categoryId == liveCategory }
+        }
+    }
+
     func liveItems(_ channels: [LiveChannel]) -> [PlayItem] {
         guard let p = active, let c = creds(p) else { return [] }
         return channels.compactMap { ch in

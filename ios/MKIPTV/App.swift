@@ -191,6 +191,14 @@ struct RootView: View {
         .modifier(Toast(text: $store.toast))
         .environment(\.play, PlayAction { req in player = req })
         .fullScreenCover(item: $player) { req in PlayerScreen(request: req).environmentObject(store) }
+        #if DEBUG
+        .task(id: store.catalog?.loadedAt) {
+            // Screenshots of the player: MK_PLAY=live opens the third channel, MK_PLAY=movie the first film.
+            guard let what = ProcessInfo.processInfo.environment["MK_PLAY"], let cat = store.catalog, player == nil else { return }
+            if what == "live" { player = PlayerRequest(items: store.liveItems(cat.live), index: min(2, cat.live.count - 1)) }
+            if what == "movie", let v = cat.vod.first, let it = store.movieItem(v) { player = PlayerRequest(items: [it], index: 0) }
+        }
+        #endif
         #if DEBUG && targetEnvironment(macCatalyst)
         .onAppear {
             // Store screenshots: a fixed 1440x900 window.

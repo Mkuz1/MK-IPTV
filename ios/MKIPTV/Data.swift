@@ -89,6 +89,7 @@ struct EpgEntry: Hashable {
     let title: String
     let start: Date
     let end: Date
+    var about: String?
     var fraction: Double {
         let total = end.timeIntervalSince(start)
         guard total > 0 else { return 0 }
@@ -341,8 +342,19 @@ enum XtreamAPI {
     }
 
     static func shortEpg(_ c: Creds, _ streamId: Int) async -> [EpgEntry] {
-        guard let root = try? await call(c, action: "get_short_epg", params: ["stream_id": String(streamId), "limit": "4"]) as? JSONObject,
-              let list = root["epg_listings"] as? [Any] else { return [] }
+        listings(try? await call(c, action: "get_short_epg", params: ["stream_id": String(streamId), "limit": "4"]))
+    }
+
+    /// Everything the provider lists for a channel from now on (the TV guide). Panels that don't answer the full
+    /// table still answer the short one, asked for more entries.
+    static func fullEpg(_ c: Creds, _ streamId: Int) async -> [EpgEntry] {
+        let full = listings(try? await call(c, action: "get_simple_data_table", params: ["stream_id": String(streamId)]))
+        if !full.isEmpty { return full }
+        return listings(try? await call(c, action: "get_short_epg", params: ["stream_id": String(streamId), "limit": "100"]))
+    }
+
+    private static func listings(_ answer: Any?) -> [EpgEntry] {
+        guard let list = (answer as? JSONObject)?["epg_listings"] as? [Any] else { return [] }
         func b64(_ s: String?) -> String {
             guard let s, let d = Data(base64Encoded: s), let t = String(data: d, encoding: .utf8) else { return s ?? "" }
             return t.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -350,7 +362,9 @@ enum XtreamAPI {
         let now = Date()
         return list.compactMap { $0 as? JSONObject }.compactMap { o in
             guard let st = o.int("start_timestamp"), let en = o.int("stop_timestamp") else { return nil }
-            return EpgEntry(title: b64(o.str("title")), start: Date(timeIntervalSince1970: TimeInterval(st)), end: Date(timeIntervalSince1970: TimeInterval(en)))
+            let about = b64(o.str("description"))
+            return EpgEntry(title: b64(o.str("title")), start: Date(timeIntervalSince1970: TimeInterval(st)), end: Date(timeIntervalSince1970: TimeInterval(en)),
+                            about: about.isEmpty ? nil : about)
         }.filter { $0.end > now }.sorted { $0.start < $1.start }
     }
 }
@@ -400,7 +414,13 @@ enum Keychain {
 /// username `demo`, password `demo`. Public content only: Al Quran Al Kareem TV live, and public-domain NASA
 /// films and a NASA series. The app treats it exactly like any other playlist. Same as the Android app.
 enum Demo {
-    static let server = "https://mk-iptv-demo.mk-uz02.workers.dev"
+    static var server: String {
+        #if DEBUG
+        // CI screenshots: a test server with a full TV guide (tools/test-server).
+        if let s = ProcessInfo.processInfo.environment["MK_SERVER"] { return s }
+        #endif
+        return "https://mk-iptv-demo.mk-uz02.workers.dev"
+    }
     static let user = "demo"
     static let pass = "demo"
     static let playlistName = "MK IPTV Demo"

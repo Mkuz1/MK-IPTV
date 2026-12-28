@@ -243,20 +243,36 @@ struct PlayerScreen: View {
     final class Holder: ObservableObject { @Published var model: PlayerModel? }
 
     var body: some View {
-        ZStack(alignment: .top) {
-            Color.black.ignoresSafeArea()
-            if let m = holder.model {
-                SystemPlayer(player: m.player).ignoresSafeArea()
-                PlayerOverlay(model: m, landscape: landscape, toggleLandscape: {
-                    landscape.toggle()
-                    Orientation.set(landscape ? .landscapeRight : .portrait)
-                }) {
-                    m.stop()
-                    if landscape { Orientation.set(.portrait) }
-                    dismiss()
+        // The whole screen, safe areas included: iPhone Duo's fold is measured against it.
+        GeometryReader { geo in
+            let fold = Fold.laptop(in: geo)
+            // The video is the same view in both layouts, so folding the phone never interrupts it.
+            ZStack(alignment: .top) {
+                Color.black
+                if let m = holder.model {
+                    SystemPlayer(player: m.player).frame(width: geo.size.width, height: fold?.minY ?? geo.size.height)
+                    PlayerOverlay(model: m, landscape: landscape, halfFolded: fold != nil, toggleLandscape: {
+                        landscape.toggle()
+                        Orientation.set(landscape ? .landscapeRight : .portrait)
+                    }) {
+                        m.stop()
+                        if landscape { Orientation.set(.portrait) }
+                        dismiss()
+                    }
+                    .padding(.top, geo.safeAreaInsets.top)
+                    .padding(.leading, geo.safeAreaInsets.leading).padding(.trailing, geo.safeAreaInsets.trailing)
+                    if let fold {
+                        HalfFoldedPanel(model: m)
+                            .frame(width: geo.size.width, height: geo.size.height - fold.maxY)
+                            .offset(y: fold.maxY)
+                            .transition(.opacity)
+                    }
                 }
             }
+            .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
+            .animation(.easeInOut(duration: 0.25), value: fold)
         }
+        .ignoresSafeArea()
         .onAppear {
             if holder.model == nil { holder.model = PlayerModel(items: request.items, index: request.index, store: store) }
         }
@@ -272,6 +288,8 @@ struct PlayerScreen: View {
 private struct PlayerOverlay: View {
     @ObservedObject var model: PlayerModel
     let landscape: Bool
+    /// iPhone Duo standing half open: the panel below the fold has the channel list and the queue.
+    let halfFolded: Bool
     let toggleLandscape: () -> Void
     let close: () -> Void
 
@@ -289,7 +307,7 @@ private struct PlayerOverlay: View {
                 AirPlayButton().frame(width: 40, height: 40).glass(20).accessibilityLabel("AirPlay")
                 if !Platform.isMac { CastButton().frame(width: 40, height: 40).glass(20) }
                 // Full-screen landscape on/off (not on Mac, where the window is resized instead).
-                if !Platform.isMac {
+                if !Platform.isMac, !halfFolded {
                     Button(action: toggleLandscape) {
                         Image(systemName: landscape ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right").font(.headline).frame(width: 40, height: 40)
                     }
