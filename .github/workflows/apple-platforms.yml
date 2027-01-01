@@ -15,17 +15,10 @@ jobs:
     runs-on: xcode-27   # iPhone Duo's fold needs the iOS 27.1 SDK
     strategy:
       fail-fast: false
+      # The Mac (Catalyst) build runs only when started by hand (Mohamad, 2027-01-01: finish the
+      # iPhone app first, build the Mac version once when needed). Pushes build iPhone and Apple TV.
       matrix:
-        include:
-          - platform: ios
-            scheme: MKIPTV
-            destination: generic/platform=iOS
-          - platform: macos
-            scheme: MKIPTV
-            destination: generic/platform=macOS,variant=Mac Catalyst
-          - platform: tvos
-            scheme: MKIPTVTV
-            destination: generic/platform=tvOS
+        include: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[{"platform":"ios","scheme":"MKIPTV","destination":"generic/platform=iOS"},{"platform":"macos","scheme":"MKIPTV","destination":"generic/platform=macOS,variant=Mac Catalyst"},{"platform":"tvos","scheme":"MKIPTVTV","destination":"generic/platform=tvOS"}]' || '[{"platform":"ios","scheme":"MKIPTV","destination":"generic/platform=iOS"},{"platform":"tvos","scheme":"MKIPTVTV","destination":"generic/platform=tvOS"}]') }}
     name: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
